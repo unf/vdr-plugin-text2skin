@@ -1,6 +1,23 @@
 VDR Plugin 'text2skin' Revision History
 ---------------------------------------
 
+2026-11-28: Version 2.0.1
+
+- Images: if the exact file name does not exist, try it in lower case and
+  with '~' instead of a '/' of the channel name, as logo collections made for
+  other skins use them (reported by Dr. Seltsam, suggested by MegaV0lt).
+- Keep the resolved image paths until the next display opens or the image
+  cache is flushed.
+- Hand only the really changed pixels to a true colour OSD: a marquee on a
+  4K OSD no longer transfers the whole display with every step.
+- Setup menu: the options of the skin on a page of their own, the settings
+  grouped and named clearly, flushing the image cache on the red key, the
+  scrolling setting shown unshortened. The switch for the auxiliary infos
+  also covers the infos of timers in {ExtPresentDescription}.
+- Compute the progress bar in 64 bit: after about 3 hours at 50 frames per
+  second on a 4K OSD the bar was no longer filled and later marks were drawn
+  at the wrong place.
+
 2026-11-14: Version 2.0.0
 
 - Skin format 1.2: options of a skin (<options>, <option>, token
