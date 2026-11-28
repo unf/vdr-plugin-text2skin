@@ -19,6 +19,7 @@
 #include <vdr/keys.h>
 #include <vdr/plugin.h>
 #include <algorithm>
+#include <stdint.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -637,6 +638,13 @@ void cText2SkinRender::DrawSlope(const txPoint &Pos, const txSize &Size, const t
 	mScreen->DrawSlope(Pos.x, Pos.y, Pos.x + Size.w - 1, Pos.y + Size.h - 1, Fg ? *Fg : 0, Arc);
 }
 
+// Frame position to pixels in 64 bit: frames * pixels exceeds an int after about
+// 3 hours at 50 frames per second on a bar of 3840 pixels
+static inline int ScaleToBar(int Value, int Length, int Total)
+{
+	return (int)((int64_t)Value * Length / Total);
+}
+
 void cText2SkinRender::DrawProgressbar(const txPoint &Pos, const txSize &Size, int Current,
                                        int Total, const tColor *Bg, const tColor *Fg,
                                        const tColor *Selected, const tColor *Mark,
@@ -651,35 +659,35 @@ void cText2SkinRender::DrawProgressbar(const txPoint &Pos, const txSize &Size, i
 	if (Current > Total)
 		Current = Total;
 	if (Size.w > Size.h) {
-		DrawRectangle(Pos, txSize(Size.w * Current / Total, Size.h), Fg);
+		DrawRectangle(Pos, txSize(ScaleToBar(Current, Size.w, Total), Size.h), Fg);
 
 		if (Marks) {
 			bool start = true;
 			for (const cMark *m = Marks->First(); m; m = Marks->Next(m)) {
-				txPoint pt(Pos.x + m->Position() * Size.w / Total, Pos.y);
+				txPoint pt(Pos.x + ScaleToBar(m->Position(), Size.w, Total), Pos.y);
 				if (Selected && start) {
 					const cMark *m2 = Marks->Next(m);
 					DrawRectangle(txPoint(pt.x, Pos.y + Size.h / 3),
-					              txSize(((m2 ? m2->Position() : Total) - m->Position())
-					              * Size.w / Total + 1, Size.h - Size.h * 2 / 3 + 1), Selected);
+					              txSize(ScaleToBar((m2 ? m2->Position() : Total) - m->Position(),
+					              Size.w, Total) + 1, Size.h - Size.h * 2 / 3 + 1), Selected);
 				}
 				DrawMark(pt, Size, start, m->Position() == Current, false, Mark, Cur);
 				start = !start;
 			}
 		}
 	} else {
-		DrawRectangle(Pos, txSize(Size.w, Size.h * Current / Total), Fg);
+		DrawRectangle(Pos, txSize(Size.w, ScaleToBar(Current, Size.h, Total)), Fg);
 
 		if (Marks) {
 			bool start = true;
 			for (const cMark *m = Marks->First(); m; m = Marks->Next(m)) {
-				txPoint pt(Pos.x, Pos.y + m->Position() * Size.h / Total);
+				txPoint pt(Pos.x, Pos.y + ScaleToBar(m->Position(), Size.h, Total));
 				if (Selected && start) {
 					const cMark *m2 = Marks->Next(m);
 					DrawRectangle(txPoint(Pos.x + Size.w / 3, pt.y),
 					              txSize(Size.w - Size.w * 2 / 3 + 1,
-					              ((m2 ? m2->Position() : Total) - m->Position())
-					              * Size.h / Total + 1), Selected);
+					              ScaleToBar((m2 ? m2->Position() : Total) - m->Position(),
+					              Size.h, Total) + 1), Selected);
 				}
 				DrawMark(pt, Size, start, m->Position() == Current, true, Mark, Cur);
 				start = !start;
