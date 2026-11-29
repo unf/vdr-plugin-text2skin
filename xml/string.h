@@ -17,6 +17,7 @@ enum exToken {
 	tVideoSizeHeight,
 	tAudioTrack,
 	tAudioChannel,
+	tWarEagleIcons,
 
 	// Channel Display
 	tChannelNumber,

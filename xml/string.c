@@ -6,6 +6,7 @@
 
 static const char *Tokens[__COUNT_TOKEN__] = {
 	"DateTime", "FreeDiskSpace", "UsedDiskSpace", "TotalDiskSpace", "DiskUsage", "VideoSizeWidth", "VideoSizeHeight", "AudioTrack", "AudioChannel",
+	"WarEagleIcons",
 
 	// Channel Display
 	"ChannelNumber", "ChannelName", "ChannelShortName", "ChannelServiceReference", "ChannelBouquet", "ChannelPortal",

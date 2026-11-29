@@ -706,6 +706,12 @@ An option of the skin, inside <options>.
 | AudioChannel           |                           | Identifier of the switched channel
 |                        |                           | ("stereo", "left" or "right")
 -----------------------------------------------------------------------------
+| WarEagleIcons          |                           | True, if VDR has the WarEagle icons patch and
+|                        |                           | the icons are switched on (Setup / OSD).
+|                        |                           | VDR then puts the icons into menu texts,
+|                        |                           | which need a font with these symbols,
+|                        |                           | e.g. and({WarEagleIcons},font('VDRSymbols Sans'))
+-----------------------------------------------------------------------------
 | ReplayMode             |                           | Type of the replay (e.g. "dvd", "vcd", "mp3", "normal", ...)
 -----------------------------------------------------------------------------
 | ReplayIsShuffle        |                           | True, if replay is in shuffle mode (currently only in mp3 mode)

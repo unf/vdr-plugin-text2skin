@@ -986,6 +986,14 @@ cxType cText2SkinRender::GetTokenData(const txToken &Token)
 
 	case tDateTime:      return TimeType(time(NULL), Token.Attrib.Text);
 
+	case tWarEagleIcons:
+#if __has_include(<vdr/iconpatch.h>)
+		// VDR with the WarEagle icons patch puts the icons into the menu texts
+		return Setup.WarEagleIcons ? (cxType)true : (cxType)false;
+#else
+		return false;
+#endif
+
 	case tCanScrollUp:
 		if (mScroller)
 			return mScroller->CanScrollUp();
