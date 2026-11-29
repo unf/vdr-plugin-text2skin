@@ -1,0 +1,18 @@
+elchi - the built-in skin of text2skin
+=======================================
+
+The look of the Elchi OSD, which came with the VDR-AIO patch of LinVDR,
+in the text2skin version by sezz (vdr-portal.de, 2004) and as enElchi by
+Rolf Ahrenberg (2005 - 2007). Redrawn for an OSD of any size (base
+1920x1080) with true colour. The symbols are those of enElchi.
+
+The skin fills the OSD, the border around it comes from the OSD settings
+of VDR (Setup / OSD: left, top, width and height).
+
+Options (Setup / Plugins / text2skin / skin options):
+- Channel logos: PNG files <logo path>/<channel name>.png or
+  <logo path>/<channel id>.png
+- EPG and recording images of a scraper plugin (tvscraper, scraper2vdr)
+- Signal strength and quality in the channel info
+
+License: GPL version 2 or later, see COPYING of text2skin.
