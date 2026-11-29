@@ -35,6 +35,7 @@ public:
 		fun_ge     = INTERNAL + 10,
 		fun_le     = INTERNAL + 11,
 		fun_ne     = INTERNAL + 12,
+		fun_font   = INTERNAL + 13,
 	};
 
 private:
@@ -49,6 +50,7 @@ private:
 protected:
 	cxType FunFile  (const cxType &Param) const;
 	cxType FunPlugin(const cxType &Param) const;
+	cxType FunFont  (const cxType &Param) const;
 
 public:
 	cxFunction(cxObject *Parent);
