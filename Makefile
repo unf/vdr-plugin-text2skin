@@ -28,6 +28,7 @@ PKGCFG = $(if $(VDRDIR),$(shell $(PKG_CONFIG) --variable=$(1) $(VDRDIR)/vdr.pc),
 LIBDIR = $(call PKGCFG,libdir)
 LOCDIR = $(call PKGCFG,locdir)
 PLGCFG = $(call PKGCFG,plgcfg)
+CONFDIR = $(call PKGCFG,configdir)
 #
 TMPDIR ?= /tmp
 
@@ -143,7 +144,23 @@ $(SOFILE): $(OBJS)
 install-lib: $(SOFILE)
 	install -D $^ $(DESTDIR)$(LIBDIR)/$^.$(APIVERSION)
 
-install: install-lib install-i18n
+### The skins (to the configuration folder of the plugin) and their themes
+### (to the themes folder of VDR, which only creates the theme default itself):
+
+SKINDIR  = $(DESTDIR)$(CONFDIR)/plugins/$(PLUGIN)
+THEMEDIR = $(DESTDIR)$(CONFDIR)/themes
+
+install-skins:
+	@for f in $$(cd skins && find . -type f ! -path './*/themes/*' ! -name '*.sh' | sort); do \
+		echo install -D -m644 skins/$$f $(SKINDIR)/$${f#./}; \
+		install -D -m644 skins/$$f $(SKINDIR)/$${f#./} || exit 1; \
+	done
+	@for f in skins/*/themes/*.theme; do \
+		echo install -D -m644 $$f $(THEMEDIR)/$$(basename $$f); \
+		install -D -m644 $$f $(THEMEDIR)/$$(basename $$f) || exit 1; \
+	done
+
+install: install-lib install-i18n install-skins
 
 dist: $(I18Npo) clean
 	@-rm -rf $(TMPDIR)/$(ARCHIVE)
