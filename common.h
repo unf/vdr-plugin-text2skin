@@ -110,16 +110,19 @@ struct tEventData {
 	tChannelID  channelID;
 	tComponents components;
 	std::string poster;      // image of a scraper plugin (path), "" if none
+	std::string genre;       // contents as text, separated by ", "
+	int         parentalRating;
 
 	tEventData(void): valid(false), startTime(0), endTime(0), vps(0), duration(0),
-	                  hasTimer(false), isRunning(false), eventID(0) {}
+	                  hasTimer(false), isRunning(false), eventID(0), parentalRating(0) {}
 	void Set(const cEvent *Event);
 	// what a display shows of an event
 	bool operator!=(const tEventData &b) const {
 		return valid != b.valid || title != b.title || shortText != b.shortText
 		    || description != b.description || startTime != b.startTime
 		    || duration != b.duration || vps != b.vps || hasTimer != b.hasTimer
-		    || isRunning != b.isRunning || poster != b.poster;
+		    || isRunning != b.isRunning || poster != b.poster || genre != b.genre
+		    || parentalRating != b.parentalRating;
 	}
 };
 
@@ -139,9 +142,19 @@ struct tRecordingData {
 	tChannelID  channelID;
 	tComponents components;
 	std::string poster;      // image of a scraper plugin (path), "" if none
+	std::string channelName;
+	std::string genre;       // contents of the stored event as text
+	int         parentalRating;
+	int         errors;      // -1 if unknown
+	int         frameWidth;
+	int         frameHeight;
+	bool        isNew;
+	bool        isEdited;
 
 	tRecordingData(void): valid(false), priority(0), lifetime(0), start(0),
-	                      framesPerSecond(DEFAULTFRAMESPERSECOND), isPesRecording(false) {}
+	                      framesPerSecond(DEFAULTFRAMESPERSECOND), isPesRecording(false),
+	                      parentalRating(0), errors(-1), frameWidth(0), frameHeight(0),
+	                      isNew(false), isEdited(false) {}
 	void Set(const cRecording *Recording);
 };
 

@@ -187,6 +187,7 @@ public:
 
 	virtual void Clear(void);
 	virtual void SetTitle(const char *Title);
+	virtual void SetMenuCategory(eMenuCategory MenuCategory);
 	virtual void SetButtons(const char *Red, const char *Green, const char *Yellow, const char *Blue);
 	virtual void SetMessage(eMessageType Type, const char *Text);
 	virtual void SetItem(const char *Text, int Index, bool Current, bool Selectable);
