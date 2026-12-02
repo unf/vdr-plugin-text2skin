@@ -82,7 +82,7 @@
 	<ellipse	x1="1868"	x2="1879"	y1="946"	y2="957"	color="clrBackground"	arc="1"/>
 	<ellipse	x1="40"		x2="51"		y1="978"	y2="989"	color="clrBackground"	arc="3"/>
 	<ellipse	x1="1868"	x2="1879"	y1="978"	y2="989"	color="clrBackground"	arc="4"/>
-	<progress	x1="56"		x2="1863"	y1="955"	y2="980"	color="clrGreen"	bgColor="clrLightGray"	current="{ReplayPositionIndex}"	total="{ReplayDurationIndex}"	mark="clrBlack"	active="clrRed"	keep="clrDarkRed"/>
+	<progress	x1="56"		x2="1863"	y1="955"	y2="980"	color="clrGreen"	bgColor="clrProgressBg"	current="{ReplayPositionIndex}"	total="{ReplayDurationIndex}"	mark="clrBlack"	active="clrRed"	keep="clrDarkRed"/>
 	<!-- jump prompt -->
 	<block condition="{ReplayPrompt}">
 		<rectangle	x1="52"		x2="727"	y1="996"	y2="1039"	color="clrBackground"/>
@@ -160,26 +160,26 @@
 	<rectangle	x1="40"		x2="1879"	y1="740"	y2="1039"	color="clrNone"/>
 	<!-- with channel logo (option): logo top left, bars beside it -->
 	<block condition="and({ChannelNumber},and({SkinOption:ChannelLogos},or(file('{SkinOption:LogoPath}/{ChannelName}.png'),file('{SkinOption:LogoPath}/{ChannelID}.png'))))">
-		<!-- logo box: light grey like the number bar, as wide as the start times below -->
-		<rectangle	x1="52"		x2="197"	y1="740"	y2="839"	color="clrLightGray"/>
-		<rectangle	x1="40"		x2="51"		y1="752"	y2="827"	color="clrLightGray"/>
-		<rectangle	x1="198"	x2="209"	y1="752"	y2="827"	color="clrLightGray"/>
-		<ellipse	x1="40"		x2="51"		y1="740"	y2="751"	color="clrLightGray"	arc="2"/>
-		<ellipse	x1="198"	x2="209"	y1="740"	y2="751"	color="clrLightGray"	arc="1"/>
-		<ellipse	x1="40"		x2="51"		y1="828"	y2="839"	color="clrLightGray"	arc="3"/>
-		<ellipse	x1="198"	x2="209"	y1="828"	y2="839"	color="clrLightGray"	arc="4"/>
+		<!-- logo box: grey like the number bar, as wide as the start times below -->
+		<rectangle	x1="52"		x2="197"	y1="740"	y2="839"	color="clrGrayBar"/>
+		<rectangle	x1="40"		x2="51"		y1="752"	y2="827"	color="clrGrayBar"/>
+		<rectangle	x1="198"	x2="209"	y1="752"	y2="827"	color="clrGrayBar"/>
+		<ellipse	x1="40"		x2="51"		y1="740"	y2="751"	color="clrGrayBar"	arc="2"/>
+		<ellipse	x1="198"	x2="209"	y1="740"	y2="751"	color="clrGrayBar"	arc="1"/>
+		<ellipse	x1="40"		x2="51"		y1="828"	y2="839"	color="clrGrayBar"	arc="3"/>
+		<ellipse	x1="198"	x2="209"	y1="828"	y2="839"	color="clrGrayBar"	arc="4"/>
 		<image		x1="45"		x2="204"	y1="745"	y2="834"	condition="file('{SkinOption:LogoPath}/{ChannelName}.png')"	path="{SkinOption:LogoPath}/{ChannelName}.png"/>
 		<image		x1="45"		x2="204"	y1="745"	y2="834"	condition="and(not(file('{SkinOption:LogoPath}/{ChannelName}.png')),file('{SkinOption:LogoPath}/{ChannelID}.png'))"	path="{SkinOption:LogoPath}/{ChannelID}.png"/>
 		<!-- number, date/time: 4 px beside the logo, like the progress beside the start times -->
-		<rectangle	x1="226"	x2="1087"	y1="740"	y2="786"	color="clrLightGray"/>
-		<rectangle	x1="214"	x2="225"	y1="752"	y2="774"	color="clrLightGray"/>
-		<rectangle	x1="1088"	x2="1099"	y1="752"	y2="774"	color="clrLightGray"/>
-		<ellipse	x1="214"	x2="225"	y1="740"	y2="751"	color="clrLightGray"	arc="2"/>
-		<ellipse	x1="1088"	x2="1099"	y1="740"	y2="751"	color="clrLightGray"	arc="1"/>
-		<ellipse	x1="214"	x2="225"	y1="775"	y2="786"	color="clrLightGray"	arc="3"/>
-		<ellipse	x1="1088"	x2="1099"	y1="775"	y2="786"	color="clrLightGray"	arc="4"/>
-		<text		x1="230"	x2="443"	y1="748"	y2="786"	color="clrBlack"	font="Sml">{ChannelNumber}</text>
-		<text		x1="444"	x2="1083"	y1="748"	y2="786"	color="clrBlack"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
+		<rectangle	x1="226"	x2="1087"	y1="740"	y2="786"	color="clrGrayBar"/>
+		<rectangle	x1="214"	x2="225"	y1="752"	y2="774"	color="clrGrayBar"/>
+		<rectangle	x1="1088"	x2="1099"	y1="752"	y2="774"	color="clrGrayBar"/>
+		<ellipse	x1="214"	x2="225"	y1="740"	y2="751"	color="clrGrayBar"	arc="2"/>
+		<ellipse	x1="1088"	x2="1099"	y1="740"	y2="751"	color="clrGrayBar"	arc="1"/>
+		<ellipse	x1="214"	x2="225"	y1="775"	y2="786"	color="clrGrayBar"	arc="3"/>
+		<ellipse	x1="1088"	x2="1099"	y1="775"	y2="786"	color="clrGrayBar"	arc="4"/>
+		<text		x1="230"	x2="443"	y1="748"	y2="786"	color="clrBarText"	font="Sml">{ChannelNumber}</text>
+		<text		x1="444"	x2="1083"	y1="748"	y2="786"	color="clrBarText"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
 		<!-- name -->
 		<rectangle	x1="226"	x2="1367"	y1="793"	y2="839"	color="clrLightBackground"/>
 		<rectangle	x1="214"	x2="225"	y1="805"	y2="827"	color="clrLightBackground"/>
@@ -188,19 +188,19 @@
 		<ellipse	x1="1368"	x2="1379"	y1="793"	y2="804"	color="clrLightBackground"	arc="1"/>
 		<ellipse	x1="214"	x2="225"	y1="828"	y2="839"	color="clrLightBackground"	arc="3"/>
 		<ellipse	x1="1368"	x2="1379"	y1="828"	y2="839"	color="clrLightBackground"	arc="4"/>
-		<text		x1="230"	x2="1363"	y1="798"	y2="839"	color="clrBlack"	font="Osd">{ChannelName}</text>
+		<text		x1="230"	x2="1363"	y1="798"	y2="839"	color="clrBarText"	font="Osd">{ChannelName}</text>
 	</block>
 	<!-- without channel logo: bars from the left margin -->
 	<block condition="not(and({ChannelNumber},and({SkinOption:ChannelLogos},or(file('{SkinOption:LogoPath}/{ChannelName}.png'),file('{SkinOption:LogoPath}/{ChannelID}.png')))))">
-		<rectangle	x1="52"		x2="1087"	y1="740"	y2="786"	color="clrLightGray"/>
-		<rectangle	x1="40"		x2="51"		y1="752"	y2="774"	color="clrLightGray"/>
-		<rectangle	x1="1088"	x2="1099"	y1="752"	y2="774"	color="clrLightGray"/>
-		<ellipse	x1="40"		x2="51"		y1="740"	y2="751"	color="clrLightGray"	arc="2"/>
-		<ellipse	x1="1088"	x2="1099"	y1="740"	y2="751"	color="clrLightGray"	arc="1"/>
-		<ellipse	x1="40"		x2="51"		y1="775"	y2="786"	color="clrLightGray"	arc="3"/>
-		<ellipse	x1="1088"	x2="1099"	y1="775"	y2="786"	color="clrLightGray"	arc="4"/>
-		<text		x1="56"		x2="255"	y1="748"	y2="786"	color="clrBlack"	font="Sml">{ChannelNumber}</text>
-		<text		x1="256"	x2="1083"	y1="748"	y2="786"	color="clrBlack"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
+		<rectangle	x1="52"		x2="1087"	y1="740"	y2="786"	color="clrGrayBar"/>
+		<rectangle	x1="40"		x2="51"		y1="752"	y2="774"	color="clrGrayBar"/>
+		<rectangle	x1="1088"	x2="1099"	y1="752"	y2="774"	color="clrGrayBar"/>
+		<ellipse	x1="40"		x2="51"		y1="740"	y2="751"	color="clrGrayBar"	arc="2"/>
+		<ellipse	x1="1088"	x2="1099"	y1="740"	y2="751"	color="clrGrayBar"	arc="1"/>
+		<ellipse	x1="40"		x2="51"		y1="775"	y2="786"	color="clrGrayBar"	arc="3"/>
+		<ellipse	x1="1088"	x2="1099"	y1="775"	y2="786"	color="clrGrayBar"	arc="4"/>
+		<text		x1="56"		x2="255"	y1="748"	y2="786"	color="clrBarText"	font="Sml">{ChannelNumber}</text>
+		<text		x1="256"	x2="1083"	y1="748"	y2="786"	color="clrBarText"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
 		<rectangle	x1="52"		x2="1367"	y1="793"	y2="839"	color="clrLightBackground"/>
 		<rectangle	x1="40"		x2="51"		y1="805"	y2="827"	color="clrLightBackground"/>
 		<rectangle	x1="1368"	x2="1379"	y1="805"	y2="827"	color="clrLightBackground"/>
@@ -208,7 +208,7 @@
 		<ellipse	x1="1368"	x2="1379"	y1="793"	y2="804"	color="clrLightBackground"	arc="1"/>
 		<ellipse	x1="40"		x2="51"		y1="828"	y2="839"	color="clrLightBackground"	arc="3"/>
 		<ellipse	x1="1368"	x2="1379"	y1="828"	y2="839"	color="clrLightBackground"	arc="4"/>
-		<text		x1="56"		x2="1363"	y1="798"	y2="839"	color="clrBlack"	font="Osd">{ChannelName}</text>
+		<text		x1="56"		x2="1363"	y1="798"	y2="839"	color="clrBarText"	font="Osd">{ChannelName}</text>
 	</block>
 	<!-- a group separator has no number: name only -->
 	<block condition="{ChannelNumber}">
@@ -298,13 +298,13 @@
 	<!-- main menu and recordings: disk usage of the video directory (text only) between title and clock;
 	     centred 8 units right of the bar centre so that the dash of "Disk 42%  -  123:45 free" sits on the centre -->
 	<block condition="or(equal({MenuCategory},'Main'),equal({MenuCategory},'Recording'),equal({MenuCategory},'RecordingDel'))">
-		<text		x1="60"		x2="775"	y1="44"		y2="85"		color="clrBlack"	font="Osd">{MenuTitle}</text>
-		<text		x1="780"	x2="1155"	y1="47"		y2="85"		color="clrBlack"	font="Sml"	align="center">{DiskUsage}</text>
+		<text		x1="60"		x2="775"	y1="44"		y2="85"		color="clrBarText"	font="Osd">{MenuTitle}</text>
+		<text		x1="780"	x2="1155"	y1="47"		y2="85"		color="clrBarText"	font="Sml"	align="center">{DiskUsage}</text>
 	</block>
 	<block condition="not(or(equal({MenuCategory},'Main'),equal({MenuCategory},'Recording'),equal({MenuCategory},'RecordingDel')))">
-		<text		x1="60"		x2="1300"	y1="44"		y2="85"		color="clrBlack"	font="Osd">{MenuTitle}</text>
+		<text		x1="60"		x2="1300"	y1="44"		y2="85"		color="clrBarText"	font="Osd">{MenuTitle}</text>
 	</block>
-	<text		x1="1300"	x2="1859"	y1="44"		y2="85"		color="clrBlack"	font="Osd"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
+	<text		x1="1300"	x2="1859"	y1="44"		y2="85"		color="clrBarText"	font="Osd"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
 	<!-- background -->
 	<rectangle	x1="40"		x2="1879"	y1="86"		y2="996"	color="clrBackground"/>
 	<!-- list -->
@@ -319,7 +319,7 @@
 		<ellipse	x1="1808"	x2="1819"	y1="30"	y2="41"	color="clrLightBackground"	condition="{IsMenuCurrent}"	arc="4"/>
 		<text		x1="24"		x2="1803"	y1="0"	y2="41"	color="clrLightBackground"	font="Osd">{MenuGroup}</text>
 		<text		x1="24"		x2="1803"	y1="0"	y2="41"	color="clrWhite"		font="Osd">{MenuItem}</text>
-		<text		x1="24"		x2="1803"	y1="0"	y2="41"	color="clrBlack"		font="Osd">{MenuCurrent}</text>
+		<text		x1="24"		x2="1803"	y1="0"	y2="41"	color="clrBarText"		font="Osd">{MenuCurrent}</text>
 	</list>
 	<scrollbar	x1="1866"	x2="1871"	y1="94"		y2="975"	color="clrDarkYellow"	bgColor="clrBackground"	condition="and(not({MenuText}),not({PresentTitle}),not({RecordingName}),or({CanScrollUp},{CanScrollDown}))"/>
 	<!-- event details -->
@@ -396,8 +396,8 @@
 	<rectangle	x1="748"	x2="759"	y1="780"	y2="813"	color="clrLightBackground"/>
 	<ellipse	x1="40"		x2="51"		y1="768"	y2="779"	color="clrLightBackground"	arc="2"/>
 	<ellipse	x1="748"	x2="759"	y1="768"	y2="779"	color="clrLightBackground"	arc="1"/>
-	<text		x1="60"		x2="589"	y1="772"	y2="813"	color="clrBlack"	font="Osd">{MenuTitle}</text>
-	<text		x1="590"	x2="739"	y1="775"	y2="813"	color="clrBlack"	font="Sml"	align="right">{AudioChannel}</text>
+	<text		x1="60"		x2="589"	y1="772"	y2="813"	color="clrBarText"	font="Osd">{MenuTitle}</text>
+	<text		x1="590"	x2="739"	y1="775"	y2="813"	color="clrBarText"	font="Sml"	align="right">{AudioChannel}</text>
 	<!-- background, list of five lines (more tracks scroll) -->
 	<rectangle	x1="40"		x2="759"	y1="814"	y2="1027"	color="clrBackground"/>
 	<rectangle	x1="52"		x2="747"	y1="1028"	y2="1039"	color="clrBackground"/>
@@ -413,7 +413,7 @@
 		<ellipse	x1="8"		x2="19"		y1="30"	y2="41"	color="clrLightBackground"	condition="{IsMenuCurrent}"	arc="3"/>
 		<ellipse	x1="700"	x2="711"	y1="30"	y2="41"	color="clrLightBackground"	condition="{IsMenuCurrent}"	arc="4"/>
 		<text		x1="24"		x2="695"	y1="0"	y2="41"	color="clrWhite"	font="Osd">{MenuItem}</text>
-		<text		x1="24"		x2="695"	y1="0"	y2="41"	color="clrBlack"	font="Osd">{MenuCurrent}</text>
+		<text		x1="24"		x2="695"	y1="0"	y2="41"	color="clrBarText"	font="Osd">{MenuCurrent}</text>
 	</list>
 </display>
 
