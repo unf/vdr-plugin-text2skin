@@ -172,6 +172,7 @@ bool xStartElem(const std::string &name, std::map<std::string,std::string> &attr
 					ATTRIB_OPT_STRING("color",     object->mFg);
 					ATTRIB_OPT_STRING("bgColor",   object->mBg);
 					ATTRIB_OPT_STRING("maskColor", object->mMask);
+					ATTRIB_OPT_STRING("tint",      object->mTint);
 					ATTRIB_MAN_FUNC  ("path",      object->mPath.Parse);
 				}
 				else if (name == "text"

@@ -123,7 +123,7 @@ void cText2SkinScreen::Clear(void)
 // Alpha blends a block of pixels into the canvas, either from Colors (ARGB)
 // or from a palette Bitmap. Pixels of ColorMask are left out.
 void cText2SkinScreen::BlendPixels(int x, int y, int Width, int Height, const tColor *Colors,
-                                   const cBitmap *Bitmap, const tColor *ColorMask)
+                                   const cBitmap *Bitmap, const tColor *ColorMask, const tColor *Tint)
 {
 	x -= mOrigin.X();
 	y -= mOrigin.Y();
@@ -141,6 +141,16 @@ void cText2SkinScreen::BlendPixels(int x, int y, int Width, int Height, const tC
 			                  : Bitmap->Color(*Bitmap->Data(ix - x, iy - y));
 			if (ColorMask && c == *ColorMask)
 				continue;
+			if (Tint && (c >> 24)) {
+				// the brightness of the pixel scales the tint colour, the alpha of
+				// the tint scales the alpha of the pixel: white becomes the tint
+				uint l = (((c >> 16) & 0xFF) * 77 + ((c >> 8) & 0xFF) * 150 + (c & 0xFF) * 29) >> 8;
+				uint ta = *Tint >> 24;
+				c = (((c >> 24) * ta / 255) << 24)
+				  | ((((*Tint >> 16) & 0xFF) * l / 255) << 16)
+				  | ((((*Tint >> 8) & 0xFF) * l / 255) << 8)
+				  | ((*Tint & 0xFF) * l / 255);
+			}
 			uint8_t a = c >> 24;
 			if (a == ALPHA_OPAQUE)
 				*d = c;
@@ -163,10 +173,11 @@ void cText2SkinScreen::DrawBitmap(int x, int y, const cBitmap &Bitmap, const tCo
 		mRegions[i]->DrawBitmap(x, y, Bitmap);
 }
 
-void cText2SkinScreen::DrawImage(int x, int y, const cImage &Image, const tColor *ColorMask)
+void cText2SkinScreen::DrawImage(int x, int y, const cImage &Image, const tColor *ColorMask,
+                                 const tColor *Tint)
 {
 	if (mCanvas)
-		BlendPixels(x, y, Image.Width(), Image.Height(), Image.Data(), NULL, ColorMask);
+		BlendPixels(x, y, Image.Width(), Image.Height(), Image.Data(), NULL, ColorMask, Tint);
 }
 
 void cText2SkinScreen::DrawRectangle(int x1, int y1, int x2, int y2, tColor Color)

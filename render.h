@@ -90,7 +90,8 @@ protected:
 	void DrawBackground(const txPoint &Pos, const txSize &Size, const tColor *Bg, const tColor *Fg,
 	                    int Alpha, const std::string &Path);
 	void DrawImage(const txPoint &Pos, const txSize &Size, const tColor *Bg, const tColor *Fg,
-	               const tColor *Mask, int Alpha, int Colors, const std::string &Path);
+	               const tColor *Mask, const tColor *Tint, int Alpha, int Colors,
+	               const std::string &Path);
 	void DrawText(const txPoint &Pos, const txSize &Size, const tColor *Fg, const tColor *Bg,
 	              const std::string &Text, const cFont *Font, int Align);
 	void DrawMarquee(const txPoint &Pos, const txSize &Size, const tColor *Fg, const tColor *Bg,

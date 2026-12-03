@@ -44,7 +44,7 @@ private:
 	bool                mShownValid;
 
 	void BlendPixels(int x, int y, int Width, int Height, const tColor *Colors,
-	                 const cBitmap *Bitmap, const tColor *ColorMask);
+	                 const cBitmap *Bitmap, const tColor *ColorMask, const tColor *Tint = NULL);
 
 protected:
 	static void DrawBitmapOverlay(cBitmap &Dest, int x, int y, cBitmap &Bitmap,
@@ -58,7 +58,8 @@ public:
 
 	void Clear(void);
 	void DrawBitmap(int x, int y, const cBitmap &Bitmap, const tColor *ColorMask = NULL);
-	void DrawImage(int x, int y, const cImage &Image, const tColor *ColorMask = NULL);
+	void DrawImage(int x, int y, const cImage &Image, const tColor *ColorMask = NULL,
+	               const tColor *Tint = NULL);
 	void DrawRectangle(int x1, int y1, int x2, int y2, tColor Color);
 	void DrawText(int x, int y, const char *s, tColor ColorFg, tColor ColorBg, const cFont *Font,
 	              int Width = 0, int Height = 0, int Alignment = taDefault);

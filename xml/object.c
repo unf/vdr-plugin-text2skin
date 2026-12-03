@@ -49,6 +49,7 @@ cxObject::cxObject(const cxObject &Src):
 		mBg(Src.mBg),
 		mBl(Src.mBl),
 		mMask(Src.mMask),
+		mTint(Src.mTint),
 		mMark(Src.mMark),
 		mActive(Src.mActive),
 		mKeep(Src.mKeep),
@@ -233,6 +234,12 @@ const tColor *cxObject::Mask(void) const
 {
 	static tColor Mask;
 	return cText2SkinRender::ItemColor(mMask, Mask) ? &Mask : NULL;
+}
+
+const tColor *cxObject::Tint(void) const
+{
+	static tColor Tint;
+	return cText2SkinRender::ItemColor(mTint, Tint) ? &Tint : NULL;
 }
 
 const tColor *cxObject::Mark(void) const

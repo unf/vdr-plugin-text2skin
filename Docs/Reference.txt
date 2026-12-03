@@ -282,6 +282,12 @@ Display an image.
 | maskColor  | STRING         | Mask color (skipped when image is drawn)
 |            |                | (see 4.2 color)
 -----------------------------------------------------------------------------
+| tint       | STRING         | Tint color: the brightness of each pixel
+|            |                | scales this color, its alpha scales the
+|            |                | alpha of the image (a white symbol takes the
+|            |                | color of the theme). Only in a true color
+|            |                | window (bpp="32") (see 4.2 color)
+-----------------------------------------------------------------------------
 | path       | STRING/TOKEN   | Image file
 -----------------------------------------------------------------------------
 

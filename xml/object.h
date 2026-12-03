@@ -118,6 +118,7 @@ private:
 	std::string    mBg;
 	std::string    mBl;
 	std::string    mMask;
+	std::string    mTint;
 	std::string    mMark;
 	std::string    mActive;
 	std::string    mKeep;
@@ -178,6 +179,7 @@ public:
 	const tColor      *Bg(void)              const;
 	const tColor      *Bl(void)              const;
 	const tColor      *Mask(void)            const;
+	const tColor      *Tint(void)            const;
 	const tColor      *Mark(void)            const;
 	const tColor      *Active(void)          const;
 	const tColor      *Keep(void)            const;

@@ -261,7 +261,7 @@ void cText2SkinRender::DrawObject(cxObject *Object,
 
 	switch (Object->Type()) {
 	case cxObject::image:
-		DrawImage(pos, size, Object->Bg(), Object->Fg(), Object->Mask(),
+		DrawImage(pos, size, Object->Bg(), Object->Fg(), Object->Mask(), Object->Tint(),
 		          Object->Alpha(), Object->Colors(), Object->Path());
 		break;
 
@@ -502,7 +502,8 @@ void cText2SkinRender::DrawItemText(cxObject *Object, int i, const txPoint &List
 }
 
 void cText2SkinRender::DrawImage(const txPoint &Pos, const txSize &Size, const tColor *Bg,
-                                 const tColor *Fg, const tColor *Mask, int Alpha, int Colors,
+                                 const tColor *Fg, const tColor *Mask, const tColor *Tint,
+                                 int Alpha, int Colors,
                                  const std::string &Path)
 {
 	cText2SkinBitmap *bmp;
@@ -513,7 +514,7 @@ void cText2SkinRender::DrawImage(const txPoint &Pos, const txSize &Size, const t
 	                                  mScreen->IsTrueColor())) != NULL) {
 		//Dprintf("success loading image\n");
 		if (bmp->IsImage()) {
-			mScreen->DrawImage(Pos.x, Pos.y, bmp->GetImage(mUpdateIn, mNow), Mask);
+			mScreen->DrawImage(Pos.x, Pos.y, bmp->GetImage(mUpdateIn, mNow), Mask, Tint);
 			return;
 		}
 		if (Bg) bmp->SetColor(0, *Bg);
