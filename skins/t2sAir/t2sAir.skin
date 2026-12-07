@@ -1,0 +1,509 @@
+<?xml version="1.0"?>
+<skin version="1.2" name="t2sAir" screenBase="abs1920x1080">
+<options>
+	<option name="ChannelLogos" type="bool" default="0" title="Channel logos"/>
+	<option name="LogoPath" type="string" default="/var/lib/vdr/plugins/text2skin/airlogos" title="Path of the channel logos"/>
+	<option name="EpgImages" type="bool" default="0" title="EPG and recording images (scraper)"/>
+	<option name="Signal" type="bool" default="0" title="Signal strength in the channel info"/>
+	<option name="Marquee" type="bool" default="1" title="Scrolling text in menus"/>
+</options>
+
+<!--
+ t2sAir - a skin of text2skin that floats over the picture
+
+ A scrim instead of boxes, text with an outline and a shadow, one accent colour.
+ Base 1920x1080, margin 40, corner radius 12, line height 42.
+ Work in progress: the channel info, the replay, the volume, the message, the audio tracks and the menu are new,
+ the other displays are still those of t2sElchi.
+
+ This program is free software; you can redistribute it and/or modify it
+ under the terms of the GNU General Public License as published by the
+ Free Software Foundation; either version 2 of the License, or (at your
+ option) any later version.
+-->
+
+<!-- ===================================================== volume -->
+<display id="volume">
+	<!-- laid out like the replay: the same scrim, the symbol in the accent colour where the mode symbol is,
+	     the track at the height of the replay track; no number, the bar says enough -->
+	<window		x1="0"		x2="1919"	y1="800"	y2="1079"	bpp="32"/>
+	<!-- an update only paints over: clear first -->
+	<rectangle	x1="0"		x2="1919"	y1="800"	y2="1079"	color="clrNone"/>
+	<image		x1="0"		x2="1919"	y1="800"	y2="1079"	path="scrim_replay.png"/>
+	<image		x1="60"	x2="99"	y1="955"	y2="994"	condition="not({IsMute})"	tint="clrAccent"	path="symbols/volume.png"/>
+	<image		x1="60"	x2="99"	y1="955"	y2="994"	condition="{IsMute}"	tint="clrMute"	path="symbols/mute.png"/>
+	<rectangle	x1="119"	x2="1860"	y1="969"	y2="980"	color="clrTrackEdge"/>
+	<!-- muted: symbol and level in a deep red that does not glow (clrMute, the same in every theme);
+	     the level stays visible (opaque: a progress replaces the scrim pixels) -->
+	<progress	x1="120"	x2="1859"	y1="970"	y2="979"	color="clrAccent"	bgColor="clrTrack"	current="{VolumeCurrent}"	total="{VolumeTotal}"	condition="not({IsMute})"/>
+	<progress	x1="120"	x2="1859"	y1="970"	y2="979"	color="clrMute"	bgColor="clrTrack"	current="{VolumeCurrent}"	total="{VolumeTotal}"	condition="{IsMute}"/>
+</display>
+
+<!-- ===================================================== message -->
+<display id="message">
+	<!-- one floating line on the scrim of the replay, at the height of the replay and volume track (big font,
+	     capitals centred on the track); info and status in the text colour, a warning in the accent colour,
+	     an error in the colour of REC -->
+	<window		x1="0"		x2="1919"	y1="800"	y2="1079"	bpp="32"/>
+	<!-- an update only paints over: clear first -->
+	<rectangle	x1="0"		x2="1919"	y1="800"	y2="1079"	color="clrNone"/>
+	<image		x1="0"		x2="1919"	y1="800"	y2="1079"	path="scrim_replay.png"/>
+	<text		x1="62"		x2="1861"	y1="958"	y2="1000"	color="clrShadow"	font="Osd"	condition="{MessageInfo}">{MessageInfo}</text>
+	<text		x1="59"		x2="1858"	y1="956"	y2="998"	color="clrOutline"	font="Osd"	condition="{MessageInfo}">{MessageInfo}</text>
+	<text		x1="61"		x2="1860"	y1="956"	y2="998"	color="clrOutline"	font="Osd"	condition="{MessageInfo}">{MessageInfo}</text>
+	<text		x1="60"		x2="1859"	y1="955"	y2="997"	color="clrOutline"	font="Osd"	condition="{MessageInfo}">{MessageInfo}</text>
+	<text		x1="60"		x2="1859"	y1="957"	y2="999"	color="clrOutline"	font="Osd"	condition="{MessageInfo}">{MessageInfo}</text>
+	<text		x1="60"		x2="1859"	y1="956"	y2="998"	color="clrText"	font="Osd"	condition="{MessageInfo}">{MessageInfo}</text>
+	<text		x1="62"		x2="1861"	y1="958"	y2="1000"	color="clrShadow"	font="Osd"	condition="{MessageStatus}">{MessageStatus}</text>
+	<text		x1="59"		x2="1858"	y1="956"	y2="998"	color="clrOutline"	font="Osd"	condition="{MessageStatus}">{MessageStatus}</text>
+	<text		x1="61"		x2="1860"	y1="956"	y2="998"	color="clrOutline"	font="Osd"	condition="{MessageStatus}">{MessageStatus}</text>
+	<text		x1="60"		x2="1859"	y1="955"	y2="997"	color="clrOutline"	font="Osd"	condition="{MessageStatus}">{MessageStatus}</text>
+	<text		x1="60"		x2="1859"	y1="957"	y2="999"	color="clrOutline"	font="Osd"	condition="{MessageStatus}">{MessageStatus}</text>
+	<text		x1="60"		x2="1859"	y1="956"	y2="998"	color="clrText"	font="Osd"	condition="{MessageStatus}">{MessageStatus}</text>
+	<text		x1="62"		x2="1861"	y1="958"	y2="1000"	color="clrShadow"	font="Osd"	condition="{MessageWarning}">{MessageWarning}</text>
+	<text		x1="59"		x2="1858"	y1="956"	y2="998"	color="clrOutline"	font="Osd"	condition="{MessageWarning}">{MessageWarning}</text>
+	<text		x1="61"		x2="1860"	y1="956"	y2="998"	color="clrOutline"	font="Osd"	condition="{MessageWarning}">{MessageWarning}</text>
+	<text		x1="60"		x2="1859"	y1="955"	y2="997"	color="clrOutline"	font="Osd"	condition="{MessageWarning}">{MessageWarning}</text>
+	<text		x1="60"		x2="1859"	y1="957"	y2="999"	color="clrOutline"	font="Osd"	condition="{MessageWarning}">{MessageWarning}</text>
+	<text		x1="60"		x2="1859"	y1="956"	y2="998"	color="clrAccent"	font="Osd"	condition="{MessageWarning}">{MessageWarning}</text>
+	<text		x1="62"		x2="1861"	y1="958"	y2="1000"	color="clrShadow"	font="Osd"	condition="{MessageError}">{MessageError}</text>
+	<text		x1="59"		x2="1858"	y1="956"	y2="998"	color="clrOutline"	font="Osd"	condition="{MessageError}">{MessageError}</text>
+	<text		x1="61"		x2="1860"	y1="956"	y2="998"	color="clrOutline"	font="Osd"	condition="{MessageError}">{MessageError}</text>
+	<text		x1="60"		x2="1859"	y1="955"	y2="997"	color="clrOutline"	font="Osd"	condition="{MessageError}">{MessageError}</text>
+	<text		x1="60"		x2="1859"	y1="957"	y2="999"	color="clrOutline"	font="Osd"	condition="{MessageError}">{MessageError}</text>
+	<text		x1="60"		x2="1859"	y1="956"	y2="998"	color="clrRec"	font="Osd"	condition="{MessageError}">{MessageError}</text>
+</display>
+
+<!-- ===================================================== replay -->
+<display id="replayInfo">
+	<window		x1="0"		x2="1919"	y1="800"	y2="1079"	bpp="32"/>
+	<!-- an update only paints over: clear first -->
+	<rectangle	x1="0"		x2="1919"	y1="800"	y2="1079"	color="clrNone"/>
+	<!-- scrim as in the channel info, lower: scrim_replay.png (mkscrim.sh 78 280 110 scrim_replay.png) -->
+	<image		x1="0"		x2="1919"	y1="800"	y2="1079"	path="scrim_replay.png"/>
+	<!-- mode: only the active symbol in the accent colour (it also stands alone in replaySmall), 40x40 units, centred on the capitals of the title -->
+	<image		x1="60"	x2="99"	y1="913"	y2="952"	condition="{IsPlaying}"	tint="clrAccent"	path="symbols/play.png"/>
+	<image		x1="60"	x2="99"	y1="913"	y2="952"	condition="{IsPausing}"	tint="clrAccent"	path="symbols/pause.png"/>
+	<image		x1="60"	x2="99"	y1="913"	y2="952"	condition="{IsFastForward}"	tint="clrAccent"	path="symbols/ffwd.png"/>
+	<image		x1="60"	x2="99"	y1="913"	y2="952"	condition="{IsFastRewind}"	tint="clrAccent"	path="symbols/frew.png"/>
+	<image		x1="60"	x2="99"	y1="913"	y2="952"	condition="{IsSlowForward}"	tint="clrAccent"	path="symbols/sfwd.png"/>
+	<image		x1="60"	x2="99"	y1="913"	y2="952"	condition="{IsSlowRewind}"	tint="clrAccent"	path="symbols/srew.png"/>
+	<!-- title and position / duration -->
+	<text		x1="122"	x2="1482"	y1="916"	y2="958"	color="clrShadow"	font="Osd">{ReplayTitle}</text>
+	<text		x1="119"	x2="1479"	y1="914"	y2="956"	color="clrOutline"	font="Osd">{ReplayTitle}</text>
+	<text		x1="121"	x2="1481"	y1="914"	y2="956"	color="clrOutline"	font="Osd">{ReplayTitle}</text>
+	<text		x1="120"	x2="1480"	y1="913"	y2="955"	color="clrOutline"	font="Osd">{ReplayTitle}</text>
+	<text		x1="120"	x2="1480"	y1="915"	y2="957"	color="clrOutline"	font="Osd">{ReplayTitle}</text>
+	<text		x1="120"	x2="1480"	y1="914"	y2="956"	color="clrText"	font="Osd">{ReplayTitle}</text>
+	<text		x1="1492"	x2="1861"	y1="921"	y2="959"	color="clrShadow"	font="Sml"	align="right">{ReplayPosition} / {ReplayDuration}</text>
+	<text		x1="1489"	x2="1858"	y1="919"	y2="957"	color="clrOutline"	font="Sml"	align="right">{ReplayPosition} / {ReplayDuration}</text>
+	<text		x1="1491"	x2="1860"	y1="919"	y2="957"	color="clrOutline"	font="Sml"	align="right">{ReplayPosition} / {ReplayDuration}</text>
+	<text		x1="1490"	x2="1859"	y1="918"	y2="956"	color="clrOutline"	font="Sml"	align="right">{ReplayPosition} / {ReplayDuration}</text>
+	<text		x1="1490"	x2="1859"	y1="920"	y2="958"	color="clrOutline"	font="Sml"	align="right">{ReplayPosition} / {ReplayDuration}</text>
+	<text		x1="1490"	x2="1859"	y1="919"	y2="957"	color="clrTextDim"	font="Sml"	align="right">{ReplayPosition} / {ReplayDuration}</text>
+	<!-- track like the one of the channel info, but 14 units and over the full width; keep draws a dark core
+	     (the middle third, as anthra does): a part that a cut keeps looks hollow, a part it removes stays solid;
+	     red stays for the marks -->
+	<rectangle	x1="59"		x2="1860"	y1="967"	y2="982"	color="clrTrackEdge"/>
+	<progress	x1="60"		x2="1859"	y1="968"	y2="981"	color="clrAccent"	bgColor="clrTrack"	current="{ReplayPositionIndex}"	total="{ReplayDurationIndex}"	keep="clrTrackEdge"/>
+	<!-- cutting marks in red (clrMark, the same in every theme): a second progress, higher than the track, draws only the marks; current="0"
+	     keeps the bar empty (a progress always paints its bar, without a colour it would cut a hole) -->
+	<progress	x1="60"		x2="1859"	y1="957"	y2="992"	current="0"	total="{ReplayDurationIndex}"	mark="clrMark"	active="clrMark"/>
+	<!-- jump prompt or message: one floating line under the track -->
+	<text		x1="122"	x2="1861"	y1="994"	y2="1032"	color="clrShadow"	font="Sml"	condition="{ReplayPrompt}">{ReplayPrompt}</text>
+	<text		x1="119"	x2="1858"	y1="992"	y2="1030"	color="clrOutline"	font="Sml"	condition="{ReplayPrompt}">{ReplayPrompt}</text>
+	<text		x1="121"	x2="1860"	y1="992"	y2="1030"	color="clrOutline"	font="Sml"	condition="{ReplayPrompt}">{ReplayPrompt}</text>
+	<text		x1="120"	x2="1859"	y1="991"	y2="1029"	color="clrOutline"	font="Sml"	condition="{ReplayPrompt}">{ReplayPrompt}</text>
+	<text		x1="120"	x2="1859"	y1="993"	y2="1031"	color="clrOutline"	font="Sml"	condition="{ReplayPrompt}">{ReplayPrompt}</text>
+	<text		x1="120"	x2="1859"	y1="992"	y2="1030"	color="clrAccent"	font="Sml"	condition="{ReplayPrompt}">{ReplayPrompt}</text>
+	<block condition="and({Message},not({ReplayPrompt}))">
+		<text		x1="122"	x2="1861"	y1="994"	y2="1032"	color="clrShadow"	font="Sml"	condition="{MessageInfo}">{MessageInfo}</text>
+		<text		x1="119"	x2="1858"	y1="992"	y2="1030"	color="clrOutline"	font="Sml"	condition="{MessageInfo}">{MessageInfo}</text>
+		<text		x1="121"	x2="1860"	y1="992"	y2="1030"	color="clrOutline"	font="Sml"	condition="{MessageInfo}">{MessageInfo}</text>
+		<text		x1="120"	x2="1859"	y1="991"	y2="1029"	color="clrOutline"	font="Sml"	condition="{MessageInfo}">{MessageInfo}</text>
+		<text		x1="120"	x2="1859"	y1="993"	y2="1031"	color="clrOutline"	font="Sml"	condition="{MessageInfo}">{MessageInfo}</text>
+		<text		x1="120"	x2="1859"	y1="992"	y2="1030"	color="clrText"	font="Sml"	condition="{MessageInfo}">{MessageInfo}</text>
+		<text		x1="122"	x2="1861"	y1="994"	y2="1032"	color="clrShadow"	font="Sml"	condition="{MessageStatus}">{MessageStatus}</text>
+		<text		x1="119"	x2="1858"	y1="992"	y2="1030"	color="clrOutline"	font="Sml"	condition="{MessageStatus}">{MessageStatus}</text>
+		<text		x1="121"	x2="1860"	y1="992"	y2="1030"	color="clrOutline"	font="Sml"	condition="{MessageStatus}">{MessageStatus}</text>
+		<text		x1="120"	x2="1859"	y1="991"	y2="1029"	color="clrOutline"	font="Sml"	condition="{MessageStatus}">{MessageStatus}</text>
+		<text		x1="120"	x2="1859"	y1="993"	y2="1031"	color="clrOutline"	font="Sml"	condition="{MessageStatus}">{MessageStatus}</text>
+		<text		x1="120"	x2="1859"	y1="992"	y2="1030"	color="clrText"	font="Sml"	condition="{MessageStatus}">{MessageStatus}</text>
+		<text		x1="122"	x2="1861"	y1="994"	y2="1032"	color="clrShadow"	font="Sml"	condition="{MessageWarning}">{MessageWarning}</text>
+		<text		x1="119"	x2="1858"	y1="992"	y2="1030"	color="clrOutline"	font="Sml"	condition="{MessageWarning}">{MessageWarning}</text>
+		<text		x1="121"	x2="1860"	y1="992"	y2="1030"	color="clrOutline"	font="Sml"	condition="{MessageWarning}">{MessageWarning}</text>
+		<text		x1="120"	x2="1859"	y1="991"	y2="1029"	color="clrOutline"	font="Sml"	condition="{MessageWarning}">{MessageWarning}</text>
+		<text		x1="120"	x2="1859"	y1="993"	y2="1031"	color="clrOutline"	font="Sml"	condition="{MessageWarning}">{MessageWarning}</text>
+		<text		x1="120"	x2="1859"	y1="992"	y2="1030"	color="clrAccent"	font="Sml"	condition="{MessageWarning}">{MessageWarning}</text>
+		<text		x1="122"	x2="1861"	y1="994"	y2="1032"	color="clrShadow"	font="Sml"	condition="{MessageError}">{MessageError}</text>
+		<text		x1="119"	x2="1858"	y1="992"	y2="1030"	color="clrOutline"	font="Sml"	condition="{MessageError}">{MessageError}</text>
+		<text		x1="121"	x2="1860"	y1="992"	y2="1030"	color="clrOutline"	font="Sml"	condition="{MessageError}">{MessageError}</text>
+		<text		x1="120"	x2="1859"	y1="991"	y2="1029"	color="clrOutline"	font="Sml"	condition="{MessageError}">{MessageError}</text>
+		<text		x1="120"	x2="1859"	y1="993"	y2="1031"	color="clrOutline"	font="Sml"	condition="{MessageError}">{MessageError}</text>
+		<text		x1="120"	x2="1859"	y1="992"	y2="1030"	color="clrRec"	font="Sml"	condition="{MessageError}">{MessageError}</text>
+	</block>
+</display>
+
+<display id="replaySmall">
+	<!-- only the mode symbol, where the replay info has it, on a soft dark halo
+	     (halo.png from mkhalo.sh): without the scrim it must carry on any picture; behind the
+	     symbol as dark as the scrim of the replay info, so nothing changes there when it comes up -->
+	<window		x1="0"		x2="259"	y1="755"	y2="1079"	bpp="32"/>
+	<rectangle	x1="0"		x2="259"	y1="755"	y2="1079"	color="clrNone"/>
+	<image		x1="0"		x2="259"	y1="755"	y2="1079"	path="halo.png"/>
+	<image		x1="60"	x2="99"	y1="913"	y2="952"	condition="{IsPlaying}"	tint="clrAccent"	path="symbols/play.png"/>
+	<image		x1="60"	x2="99"	y1="913"	y2="952"	condition="{IsPausing}"	tint="clrAccent"	path="symbols/pause.png"/>
+	<image		x1="60"	x2="99"	y1="913"	y2="952"	condition="{IsFastForward}"	tint="clrAccent"	path="symbols/ffwd.png"/>
+	<image		x1="60"	x2="99"	y1="913"	y2="952"	condition="{IsFastRewind}"	tint="clrAccent"	path="symbols/frew.png"/>
+	<image		x1="60"	x2="99"	y1="913"	y2="952"	condition="{IsSlowForward}"	tint="clrAccent"	path="symbols/sfwd.png"/>
+	<image		x1="60"	x2="99"	y1="913"	y2="952"	condition="{IsSlowRewind}"	tint="clrAccent"	path="symbols/srew.png"/>
+</display>
+
+<!-- ===================================================== channel info -->
+<display id="channelInfo">
+	<window		x1="0"		x2="1919"	y1="640"	y2="1079"	bpp="32"/>
+	<!-- an update only paints over: clear first -->
+	<rectangle	x1="0"		x2="1919"	y1="640"	y2="1079"	color="clrNone"/>
+	<!-- scrim over the full width: the picture darkens from the top down (scrim.png from mkscrim.sh, alpha 0 to 78 per cent), no edges;
+	     text2skin keeps the aspect ratio of an image, so scrim.png has the size of the box (1920x440) -->
+	<image		x1="0"		x2="1919"	y1="640"	y2="1079"	path="scrim.png"/>
+	<!-- channel logo (option): a field below the head, left of the events, which move right (as anthra);
+	     the logo is scaled into the field and centred (align), no box: logos cut out on a transparent ground
+	     fit; the field is flat (204x84), so most logos take its full height, only very wide ones stay lower;
+	     no logo for the channel: the field stays empty, so the text does not jump while zapping -->
+	<block condition="and({ChannelNumber},{SkinOption:ChannelLogos})">
+		<image		x1="60"		x2="263"	y1="890"	y2="973"	align="center"	condition="file('{SkinOption:LogoPath}/{ChannelName}.png')"	path="{SkinOption:LogoPath}/{ChannelName}.png"/>
+		<image		x1="60"		x2="263"	y1="890"	y2="973"	align="center"	condition="and(not(file('{SkinOption:LogoPath}/{ChannelName}.png')),file('{SkinOption:LogoPath}/{ChannelID}.png'))"	path="{SkinOption:LogoPath}/{ChannelID}.png"/>
+	</block>
+	<!-- every text: a shadow 2 units right and down, an outline of 1 unit, then the text;
+	     small text sits 5 units lower than big text, so that the baselines meet -->
+	<!-- head: number, name, flags, date -->
+	<block condition="{ChannelNumber}">
+		<text		x1="62"		x2="171"	y1="780"	y2="822"	color="clrShadow"	font="Osd">{ChannelNumber}</text>
+		<text		x1="59"		x2="168"	y1="778"	y2="820"	color="clrOutline"	font="Osd">{ChannelNumber}</text>
+		<text		x1="61"		x2="170"	y1="778"	y2="820"	color="clrOutline"	font="Osd">{ChannelNumber}</text>
+		<text		x1="60"		x2="169"	y1="777"	y2="819"	color="clrOutline"	font="Osd">{ChannelNumber}</text>
+		<text		x1="60"		x2="169"	y1="779"	y2="821"	color="clrOutline"	font="Osd">{ChannelNumber}</text>
+		<text		x1="60"		x2="169"	y1="778"	y2="820"	color="clrAccent"	font="Osd">{ChannelNumber}</text>
+		<text		x1="192"	x2="1132"	y1="780"	y2="822"	color="clrShadow"	font="Osd">{ChannelName}</text>
+		<text		x1="189"	x2="1129"	y1="778"	y2="820"	color="clrOutline"		font="Osd">{ChannelName}</text>
+		<text		x1="191"	x2="1131"	y1="778"	y2="820"	color="clrOutline"		font="Osd">{ChannelName}</text>
+		<text		x1="190"	x2="1130"	y1="777"	y2="819"	color="clrOutline"		font="Osd">{ChannelName}</text>
+		<text		x1="190"	x2="1130"	y1="779"	y2="821"	color="clrOutline"		font="Osd">{ChannelName}</text>
+		<text		x1="190"	x2="1130"	y1="778"	y2="820"	color="clrText"		font="Osd">{ChannelName}</text>
+	</block>
+	<block condition="not({ChannelNumber})">
+		<text		x1="62"		x2="1132"	y1="780"	y2="822"	color="clrShadow"	font="Osd">{ChannelName}</text>
+		<text		x1="59"		x2="1129"	y1="778"	y2="820"	color="clrOutline"		font="Osd">{ChannelName}</text>
+		<text		x1="61"		x2="1131"	y1="778"	y2="820"	color="clrOutline"		font="Osd">{ChannelName}</text>
+		<text		x1="60"		x2="1130"	y1="777"	y2="819"	color="clrOutline"		font="Osd">{ChannelName}</text>
+		<text		x1="60"		x2="1130"	y1="779"	y2="821"	color="clrOutline"		font="Osd">{ChannelName}</text>
+		<text		x1="60"		x2="1130"	y1="778"	y2="820"	color="clrText"		font="Osd">{ChannelName}</text>
+	</block>
+	<!-- flags: white symbols (symbols/mkicons.sh) coloured by the theme with tint, on in the text colour
+	     (REC red), off in clrOff; 50x28 units = the symbol 1:1 on a 4K OSD -->
+	<block condition="{ChannelNumber}">
+		<image		x1="1140"	x2="1189"	y1="784"	y2="811"	condition="{HasVPS}"		tint="clrText"	path="symbols/vps.png"/>
+		<image		x1="1140"	x2="1189"	y1="784"	y2="811"	condition="not({HasVPS})"	tint="clrOff"	path="symbols/vps.png"/>
+		<image		x1="1196"	x2="1245"	y1="784"	y2="811"	condition="{HasTeletext}"		tint="clrText"	path="symbols/txt.png"/>
+		<image		x1="1196"	x2="1245"	y1="784"	y2="811"	condition="not({HasTeletext})"	tint="clrOff"	path="symbols/txt.png"/>
+		<image		x1="1252"	x2="1301"	y1="784"	y2="811"	condition="{HasDolby}"		tint="clrText"	path="symbols/dd.png"/>
+		<image		x1="1252"	x2="1301"	y1="784"	y2="811"	condition="not({HasDolby})"	tint="clrOff"	path="symbols/dd.png"/>
+		<image		x1="1308"	x2="1357"	y1="784"	y2="811"	condition="{IsEncrypted}"		tint="clrText"	path="symbols/crypt.png"/>
+		<image		x1="1308"	x2="1357"	y1="784"	y2="811"	condition="not({IsEncrypted})"	tint="clrOff"	path="symbols/crypt.png"/>
+		<image		x1="1364"	x2="1413"	y1="784"	y2="811"	condition="{IsRecording}"		tint="clrRec"	path="symbols/rec.png"/>
+		<image		x1="1364"	x2="1413"	y1="784"	y2="811"	condition="not({IsRecording})"	tint="clrOff"	path="symbols/rec.png"/>
+	</block>
+	<text		x1="1452"	x2="1861"	y1="785"	y2="823"	color="clrShadow"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
+	<text		x1="1449"	x2="1858"	y1="783"	y2="821"	color="clrOutline"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
+	<text		x1="1451"	x2="1860"	y1="783"	y2="821"	color="clrOutline"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
+	<text		x1="1450"	x2="1859"	y1="782"	y2="820"	color="clrOutline"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
+	<text		x1="1450"	x2="1859"	y1="784"	y2="822"	color="clrOutline"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
+	<text		x1="1450"	x2="1859"	y1="783"	y2="821"	color="clrTextDim"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
+	<!-- signal (option): in the line of the channel name, between the flags and the date, two thin tracks
+	     centred on the flags: strength (STR) over quality (SNR). The fill shows the level: clrSignalLow below 33,
+	     clrSignalMid up to 65, clrSignalGood above (as anthra); red, orange and sun yellow in every theme:
+	     they stand out from all text colours, green would not in phosphor -->
+	<block condition="and({ChannelNumber},{SkinOption:Signal})">
+		<rectangle	x1="1431"	x2="1552"	y1="789"	y2="794"	color="clrTrackEdge"/>
+		<progress	x1="1432"	x2="1551"	y1="790"	y2="793"	color="clrSignalLow"	bgColor="clrTrack"	current="{FrontendSTR}"	total="100"	condition="lt({FrontendSTR},33)"/>
+		<progress	x1="1432"	x2="1551"	y1="790"	y2="793"	color="clrSignalMid"	bgColor="clrTrack"	current="{FrontendSTR}"	total="100"	condition="and(gt({FrontendSTR},32),lt({FrontendSTR},66))"/>
+		<progress	x1="1432"	x2="1551"	y1="790"	y2="793"	color="clrSignalGood"	bgColor="clrTrack"	current="{FrontendSTR}"	total="100"	condition="gt({FrontendSTR},65)"/>
+		<rectangle	x1="1431"	x2="1552"	y1="801"	y2="806"	color="clrTrackEdge"/>
+		<progress	x1="1432"	x2="1551"	y1="802"	y2="805"	color="clrSignalLow"	bgColor="clrTrack"	current="{FrontendSNR}"	total="100"	condition="lt({FrontendSNR},33)"/>
+		<progress	x1="1432"	x2="1551"	y1="802"	y2="805"	color="clrSignalMid"	bgColor="clrTrack"	current="{FrontendSNR}"	total="100"	condition="and(gt({FrontendSNR},32),lt({FrontendSNR},66))"/>
+		<progress	x1="1432"	x2="1551"	y1="802"	y2="805"	color="clrSignalGood"	bgColor="clrTrack"	current="{FrontendSNR}"	total="100"	condition="gt({FrontendSNR},65)"/>
+	</block>
+	<!-- hairline under the head -->
+	<rectangle	x1="60"		x2="1859"	y1="828"	y2="828"	color="clrLine"/>
+	<!-- a group separator has no number: name only -->
+	<block condition="and({ChannelNumber},not({SkinOption:ChannelLogos}))">
+		<!-- running event -->
+		<text		x1="62"		x2="181"	y1="840"	y2="882"	color="clrShadow"	font="Osd">{PresentStartDateTime:%H\:%M}</text>
+		<text		x1="59"		x2="178"	y1="838"	y2="880"	color="clrOutline"	font="Osd">{PresentStartDateTime:%H\:%M}</text>
+		<text		x1="61"		x2="180"	y1="838"	y2="880"	color="clrOutline"	font="Osd">{PresentStartDateTime:%H\:%M}</text>
+		<text		x1="60"		x2="179"	y1="837"	y2="879"	color="clrOutline"	font="Osd">{PresentStartDateTime:%H\:%M}</text>
+		<text		x1="60"		x2="179"	y1="839"	y2="881"	color="clrOutline"	font="Osd">{PresentStartDateTime:%H\:%M}</text>
+		<text		x1="60"		x2="179"	y1="838"	y2="880"	color="clrAccent"	font="Osd">{PresentStartDateTime:%H\:%M}</text>
+		<text		x1="192"	x2="1682"	y1="840"	y2="882"	color="clrShadow"	font="Osd">{PresentTitle}</text>
+		<text		x1="189"	x2="1679"	y1="838"	y2="880"	color="clrOutline"		font="Osd">{PresentTitle}</text>
+		<text		x1="191"	x2="1681"	y1="838"	y2="880"	color="clrOutline"		font="Osd">{PresentTitle}</text>
+		<text		x1="190"	x2="1680"	y1="837"	y2="879"	color="clrOutline"		font="Osd">{PresentTitle}</text>
+		<text		x1="190"	x2="1680"	y1="839"	y2="881"	color="clrOutline"		font="Osd">{PresentTitle}</text>
+		<text		x1="190"	x2="1680"	y1="838"	y2="880"	color="clrText"		font="Osd">{PresentTitle}</text>
+		<text		x1="1692"	x2="1861"	y1="845"	y2="883"	color="clrShadow"	font="Sml"	align="right"	condition="{PresentRemaining}">{PresentRemaining:%m} / {PresentDuration:%m}'</text>
+		<text		x1="1689"	x2="1858"	y1="843"	y2="881"	color="clrOutline"	font="Sml"	align="right"	condition="{PresentRemaining}">{PresentRemaining:%m} / {PresentDuration:%m}'</text>
+		<text		x1="1691"	x2="1860"	y1="843"	y2="881"	color="clrOutline"	font="Sml"	align="right"	condition="{PresentRemaining}">{PresentRemaining:%m} / {PresentDuration:%m}'</text>
+		<text		x1="1690"	x2="1859"	y1="842"	y2="880"	color="clrOutline"	font="Sml"	align="right"	condition="{PresentRemaining}">{PresentRemaining:%m} / {PresentDuration:%m}'</text>
+		<text		x1="1690"	x2="1859"	y1="844"	y2="882"	color="clrOutline"	font="Sml"	align="right"	condition="{PresentRemaining}">{PresentRemaining:%m} / {PresentDuration:%m}'</text>
+		<text		x1="1690"	x2="1859"	y1="843"	y2="881"	color="clrTextDim"	font="Sml"	align="right"	condition="{PresentRemaining}">{PresentRemaining:%m} / {PresentDuration:%m}'</text>
+		<!-- track with a dark edge of 1 unit, the bar paints over the inside; a rectangle replaces the scrim
+		     instead of blending with it, so the edge must be more opaque than the scrim (max. 78 per cent) -->
+		<rectangle	x1="189"	x2="1860"	y1="883"	y2="888"	color="clrTrackEdge"/>
+		<progress	x1="190"	x2="1859"	y1="884"	y2="887"	color="clrAccent"	bgColor="clrTrack"	current="{PresentProgress}"	total="{PresentDuration}"/>
+		<text		x1="192"	x2="1861"	y1="894"	y2="932"	color="clrShadow"	font="Sml">{PresentShortText}</text>
+		<text		x1="189"	x2="1858"	y1="892"	y2="930"	color="clrOutline"	font="Sml">{PresentShortText}</text>
+		<text		x1="191"	x2="1860"	y1="892"	y2="930"	color="clrOutline"	font="Sml">{PresentShortText}</text>
+		<text		x1="190"	x2="1859"	y1="891"	y2="929"	color="clrOutline"	font="Sml">{PresentShortText}</text>
+		<text		x1="190"	x2="1859"	y1="893"	y2="931"	color="clrOutline"	font="Sml">{PresentShortText}</text>
+		<text		x1="190"	x2="1859"	y1="892"	y2="930"	color="clrTextDim"	font="Sml">{PresentShortText}</text>
+		<!-- following event -->
+		<text		x1="62"		x2="181"	y1="944"	y2="986"	color="clrShadow"	font="Osd">{FollowingStartDateTime:%H\:%M}</text>
+		<text		x1="59"		x2="178"	y1="942"	y2="984"	color="clrOutline"	font="Osd">{FollowingStartDateTime:%H\:%M}</text>
+		<text		x1="61"		x2="180"	y1="942"	y2="984"	color="clrOutline"	font="Osd">{FollowingStartDateTime:%H\:%M}</text>
+		<text		x1="60"		x2="179"	y1="941"	y2="983"	color="clrOutline"	font="Osd">{FollowingStartDateTime:%H\:%M}</text>
+		<text		x1="60"		x2="179"	y1="943"	y2="985"	color="clrOutline"	font="Osd">{FollowingStartDateTime:%H\:%M}</text>
+		<text		x1="60"		x2="179"	y1="942"	y2="984"	color="clrTextDim"	font="Osd">{FollowingStartDateTime:%H\:%M}</text>
+		<text		x1="192"	x2="1682"	y1="944"	y2="986"	color="clrShadow"	font="Osd">{FollowingTitle}</text>
+		<text		x1="189"	x2="1679"	y1="942"	y2="984"	color="clrOutline"		font="Osd">{FollowingTitle}</text>
+		<text		x1="191"	x2="1681"	y1="942"	y2="984"	color="clrOutline"		font="Osd">{FollowingTitle}</text>
+		<text		x1="190"	x2="1680"	y1="941"	y2="983"	color="clrOutline"		font="Osd">{FollowingTitle}</text>
+		<text		x1="190"	x2="1680"	y1="943"	y2="985"	color="clrOutline"		font="Osd">{FollowingTitle}</text>
+		<text		x1="190"	x2="1680"	y1="942"	y2="984"	color="clrText"		font="Osd">{FollowingTitle}</text>
+		<text		x1="1692"	x2="1861"	y1="949"	y2="987"	color="clrShadow"	font="Sml"	align="right"	condition="{FollowingDuration}">{FollowingDuration:%m}'</text>
+		<text		x1="1689"	x2="1858"	y1="947"	y2="985"	color="clrOutline"	font="Sml"	align="right"	condition="{FollowingDuration}">{FollowingDuration:%m}'</text>
+		<text		x1="1691"	x2="1860"	y1="947"	y2="985"	color="clrOutline"	font="Sml"	align="right"	condition="{FollowingDuration}">{FollowingDuration:%m}'</text>
+		<text		x1="1690"	x2="1859"	y1="946"	y2="984"	color="clrOutline"	font="Sml"	align="right"	condition="{FollowingDuration}">{FollowingDuration:%m}'</text>
+		<text		x1="1690"	x2="1859"	y1="948"	y2="986"	color="clrOutline"	font="Sml"	align="right"	condition="{FollowingDuration}">{FollowingDuration:%m}'</text>
+		<text		x1="1690"	x2="1859"	y1="947"	y2="985"	color="clrTextDim"	font="Sml"	align="right"	condition="{FollowingDuration}">{FollowingDuration:%m}'</text>
+		<text		x1="192"	x2="1861"	y1="989"	y2="1027"	color="clrShadow"	font="Sml">{FollowingShortText}</text>
+		<text		x1="189"	x2="1858"	y1="987"	y2="1025"	color="clrOutline"	font="Sml">{FollowingShortText}</text>
+		<text		x1="191"	x2="1860"	y1="987"	y2="1025"	color="clrOutline"	font="Sml">{FollowingShortText}</text>
+		<text		x1="190"	x2="1859"	y1="986"	y2="1024"	color="clrOutline"	font="Sml">{FollowingShortText}</text>
+		<text		x1="190"	x2="1859"	y1="988"	y2="1026"	color="clrOutline"	font="Sml">{FollowingShortText}</text>
+		<text		x1="190"	x2="1859"	y1="987"	y2="1025"	color="clrTextDim"	font="Sml">{FollowingShortText}</text>
+	</block>
+	<!-- the same with the channel logo: 270 units to the right -->
+	<block condition="and({ChannelNumber},{SkinOption:ChannelLogos})">
+		<!-- running event -->
+		<text		x1="332"		x2="451"	y1="840"	y2="882"	color="clrShadow"	font="Osd">{PresentStartDateTime:%H\:%M}</text>
+		<text		x1="329"		x2="448"	y1="838"	y2="880"	color="clrOutline"	font="Osd">{PresentStartDateTime:%H\:%M}</text>
+		<text		x1="331"		x2="450"	y1="838"	y2="880"	color="clrOutline"	font="Osd">{PresentStartDateTime:%H\:%M}</text>
+		<text		x1="330"		x2="449"	y1="837"	y2="879"	color="clrOutline"	font="Osd">{PresentStartDateTime:%H\:%M}</text>
+		<text		x1="330"		x2="449"	y1="839"	y2="881"	color="clrOutline"	font="Osd">{PresentStartDateTime:%H\:%M}</text>
+		<text		x1="330"		x2="449"	y1="838"	y2="880"	color="clrAccent"	font="Osd">{PresentStartDateTime:%H\:%M}</text>
+		<text		x1="462"	x2="1682"	y1="840"	y2="882"	color="clrShadow"	font="Osd">{PresentTitle}</text>
+		<text		x1="459"	x2="1679"	y1="838"	y2="880"	color="clrOutline"		font="Osd">{PresentTitle}</text>
+		<text		x1="461"	x2="1681"	y1="838"	y2="880"	color="clrOutline"		font="Osd">{PresentTitle}</text>
+		<text		x1="460"	x2="1680"	y1="837"	y2="879"	color="clrOutline"		font="Osd">{PresentTitle}</text>
+		<text		x1="460"	x2="1680"	y1="839"	y2="881"	color="clrOutline"		font="Osd">{PresentTitle}</text>
+		<text		x1="460"	x2="1680"	y1="838"	y2="880"	color="clrText"		font="Osd">{PresentTitle}</text>
+		<text		x1="1692"	x2="1861"	y1="845"	y2="883"	color="clrShadow"	font="Sml"	align="right"	condition="{PresentRemaining}">{PresentRemaining:%m} / {PresentDuration:%m}'</text>
+		<text		x1="1689"	x2="1858"	y1="843"	y2="881"	color="clrOutline"	font="Sml"	align="right"	condition="{PresentRemaining}">{PresentRemaining:%m} / {PresentDuration:%m}'</text>
+		<text		x1="1691"	x2="1860"	y1="843"	y2="881"	color="clrOutline"	font="Sml"	align="right"	condition="{PresentRemaining}">{PresentRemaining:%m} / {PresentDuration:%m}'</text>
+		<text		x1="1690"	x2="1859"	y1="842"	y2="880"	color="clrOutline"	font="Sml"	align="right"	condition="{PresentRemaining}">{PresentRemaining:%m} / {PresentDuration:%m}'</text>
+		<text		x1="1690"	x2="1859"	y1="844"	y2="882"	color="clrOutline"	font="Sml"	align="right"	condition="{PresentRemaining}">{PresentRemaining:%m} / {PresentDuration:%m}'</text>
+		<text		x1="1690"	x2="1859"	y1="843"	y2="881"	color="clrTextDim"	font="Sml"	align="right"	condition="{PresentRemaining}">{PresentRemaining:%m} / {PresentDuration:%m}'</text>
+		<!-- track with a dark edge of 1 unit, the bar paints over the inside; a rectangle replaces the scrim
+		     instead of blending with it, so the edge must be more opaque than the scrim (max. 78 per cent) -->
+		<rectangle	x1="459"	x2="1860"	y1="883"	y2="888"	color="clrTrackEdge"/>
+		<progress	x1="460"	x2="1859"	y1="884"	y2="887"	color="clrAccent"	bgColor="clrTrack"	current="{PresentProgress}"	total="{PresentDuration}"/>
+		<text		x1="462"	x2="1861"	y1="894"	y2="932"	color="clrShadow"	font="Sml">{PresentShortText}</text>
+		<text		x1="459"	x2="1858"	y1="892"	y2="930"	color="clrOutline"	font="Sml">{PresentShortText}</text>
+		<text		x1="461"	x2="1860"	y1="892"	y2="930"	color="clrOutline"	font="Sml">{PresentShortText}</text>
+		<text		x1="460"	x2="1859"	y1="891"	y2="929"	color="clrOutline"	font="Sml">{PresentShortText}</text>
+		<text		x1="460"	x2="1859"	y1="893"	y2="931"	color="clrOutline"	font="Sml">{PresentShortText}</text>
+		<text		x1="460"	x2="1859"	y1="892"	y2="930"	color="clrTextDim"	font="Sml">{PresentShortText}</text>
+		<!-- following event -->
+		<text		x1="332"		x2="451"	y1="944"	y2="986"	color="clrShadow"	font="Osd">{FollowingStartDateTime:%H\:%M}</text>
+		<text		x1="329"		x2="448"	y1="942"	y2="984"	color="clrOutline"	font="Osd">{FollowingStartDateTime:%H\:%M}</text>
+		<text		x1="331"		x2="450"	y1="942"	y2="984"	color="clrOutline"	font="Osd">{FollowingStartDateTime:%H\:%M}</text>
+		<text		x1="330"		x2="449"	y1="941"	y2="983"	color="clrOutline"	font="Osd">{FollowingStartDateTime:%H\:%M}</text>
+		<text		x1="330"		x2="449"	y1="943"	y2="985"	color="clrOutline"	font="Osd">{FollowingStartDateTime:%H\:%M}</text>
+		<text		x1="330"		x2="449"	y1="942"	y2="984"	color="clrTextDim"	font="Osd">{FollowingStartDateTime:%H\:%M}</text>
+		<text		x1="462"	x2="1682"	y1="944"	y2="986"	color="clrShadow"	font="Osd">{FollowingTitle}</text>
+		<text		x1="459"	x2="1679"	y1="942"	y2="984"	color="clrOutline"		font="Osd">{FollowingTitle}</text>
+		<text		x1="461"	x2="1681"	y1="942"	y2="984"	color="clrOutline"		font="Osd">{FollowingTitle}</text>
+		<text		x1="460"	x2="1680"	y1="941"	y2="983"	color="clrOutline"		font="Osd">{FollowingTitle}</text>
+		<text		x1="460"	x2="1680"	y1="943"	y2="985"	color="clrOutline"		font="Osd">{FollowingTitle}</text>
+		<text		x1="460"	x2="1680"	y1="942"	y2="984"	color="clrText"		font="Osd">{FollowingTitle}</text>
+		<text		x1="1692"	x2="1861"	y1="949"	y2="987"	color="clrShadow"	font="Sml"	align="right"	condition="{FollowingDuration}">{FollowingDuration:%m}'</text>
+		<text		x1="1689"	x2="1858"	y1="947"	y2="985"	color="clrOutline"	font="Sml"	align="right"	condition="{FollowingDuration}">{FollowingDuration:%m}'</text>
+		<text		x1="1691"	x2="1860"	y1="947"	y2="985"	color="clrOutline"	font="Sml"	align="right"	condition="{FollowingDuration}">{FollowingDuration:%m}'</text>
+		<text		x1="1690"	x2="1859"	y1="946"	y2="984"	color="clrOutline"	font="Sml"	align="right"	condition="{FollowingDuration}">{FollowingDuration:%m}'</text>
+		<text		x1="1690"	x2="1859"	y1="948"	y2="986"	color="clrOutline"	font="Sml"	align="right"	condition="{FollowingDuration}">{FollowingDuration:%m}'</text>
+		<text		x1="1690"	x2="1859"	y1="947"	y2="985"	color="clrTextDim"	font="Sml"	align="right"	condition="{FollowingDuration}">{FollowingDuration:%m}'</text>
+		<text		x1="462"	x2="1861"	y1="989"	y2="1027"	color="clrShadow"	font="Sml">{FollowingShortText}</text>
+		<text		x1="459"	x2="1858"	y1="987"	y2="1025"	color="clrOutline"	font="Sml">{FollowingShortText}</text>
+		<text		x1="461"	x2="1860"	y1="987"	y2="1025"	color="clrOutline"	font="Sml">{FollowingShortText}</text>
+		<text		x1="460"	x2="1859"	y1="986"	y2="1024"	color="clrOutline"	font="Sml">{FollowingShortText}</text>
+		<text		x1="460"	x2="1859"	y1="988"	y2="1026"	color="clrOutline"	font="Sml">{FollowingShortText}</text>
+		<text		x1="460"	x2="1859"	y1="987"	y2="1025"	color="clrTextDim"	font="Sml">{FollowingShortText}</text>
+	</block>
+</display>
+
+<!-- ===================================================== menu -->
+<display id="menu">
+	<!-- the menu lies on a cushion: a vignette over the whole screen (mkcushion.sh), black, 0 at the edges
+	     of the screen, easing in over 280 units from the sides and 160 from the top and the bottom to the
+	     plain middle (clrMenuBg, 60 per cent) from x 280 to 1639 and y 160 to 919; in the corners both
+	     ramps multiply, so no edge is to be seen, as with the scrim of the channel info. The content runs
+	     from x 160 to 1759, beyond the plain middle, nearer to the margins of the channel info.
+	     text2skin redraws the whole menu on every key: the rectangle costs nothing, only the four bands
+	     are blended. The list has 16 lines of 46. -->
+	<window		x1="0"		x2="1919"	y1="0"		y2="1079"	bpp="32"/>
+	<!-- an update only paints over: clear first -->
+	<rectangle	x1="0"		x2="1919"	y1="0"		y2="1079"	color="clrNone"/>
+	<image		x1="0"		x2="1919"	y1="0"		y2="159"	path="cushion-top.png"/>
+	<image		x1="0"		x2="279"	y1="160"	y2="919"	path="cushion-left.png"/>
+	<rectangle	x1="280"	x2="1639"	y1="160"	y2="919"	color="clrMenuBg"/>
+	<image		x1="1640"	x2="1919"	y1="160"	y2="919"	path="cushion-right.png"/>
+	<image		x1="0"		x2="1919"	y1="920"	y2="1079"	path="cushion-bottom.png"/>
+	<!-- head: title, on the right date and time (main menu and recordings: the disk usage before them) -->
+	<text		x1="162"	x2="1362"	y1="114"	y2="156"	color="clrShadow"	font="Osd">{MenuTitle}</text>
+	<text		x1="160"	x2="1360"	y1="112"	y2="154"	color="clrText"		font="Osd">{MenuTitle}</text>
+	<block condition="or(equal({MenuCategory},'Main'),equal({MenuCategory},'Recording'),equal({MenuCategory},'RecordingDel'))">
+		<text		x1="1082"	x2="1761"	y1="119"	y2="157"	color="clrShadow"	font="Sml"	align="right">{DiskUsage}     {DateTime:%a %d.%m.  %H\:%M}</text>
+		<text		x1="1080"	x2="1759"	y1="117"	y2="155"	color="clrTextDim"	font="Sml"	align="right">{DiskUsage}     {DateTime:%a %d.%m.  %H\:%M}</text>
+	</block>
+	<block condition="not(or(equal({MenuCategory},'Main'),equal({MenuCategory},'Recording'),equal({MenuCategory},'RecordingDel')))">
+		<text		x1="1462"	x2="1761"	y1="119"	y2="157"	color="clrShadow"	font="Sml"	align="right">{DateTime:%a %d.%m.  %H\:%M}</text>
+		<text		x1="1460"	x2="1759"	y1="117"	y2="155"	color="clrTextDim"	font="Sml"	align="right">{DateTime:%a %d.%m.  %H\:%M}</text>
+	</block>
+	<!-- hairline under the head -->
+	<rectangle	x1="160"	x2="1759"	y1="166"	y2="166"	color="clrLine"/>
+	<!-- list: 16 lines of 46, the text centred in the line; the current item in the accent colour with
+	     a narrow accent bar left of it, no box; with the option Marquee a current item too long for
+	     its column scrolls. The small font in a text 30 high (fits the
+	     default size of VDR, 2.8 per cent): the progress bars of the lists (render.c) take the height of
+	     the text, so they stay slim with room between the lines. No block inside a list: its texts are not
+	     drawn, every object carries its own condition -->
+	<list		x1="140"	x2="1739"	y1="178"	y2="913">
+		<item		height="46"/>
+		<rectangle	x1="0"		x2="3"		y1="10"	y2="35"	color="clrAccent"	condition="{IsMenuCurrent}"/>
+		<text	x1="22"	x2="1601"	y1="10"	y2="39"	color="clrShadow"	font="Sml">{MenuGroup}</text>
+		<text	x1="20"	x2="1599"	y1="8"	y2="37"	color="clrTextDim"	font="Sml">{MenuGroup}</text>
+		<text	x1="22"	x2="1601"	y1="10"	y2="39"	color="clrShadow"	font="Sml">{MenuItem}</text>
+		<text	x1="20"	x2="1599"	y1="8"	y2="37"	color="clrText"		font="Sml">{MenuItem}</text>
+		<text	x1="22"	x2="1601"	y1="10"	y2="39"	color="clrShadow"	font="Sml"	condition="not({SkinOption:Marquee})">{MenuCurrent}</text>
+		<text	x1="20"	x2="1599"	y1="8"	y2="37"	color="clrAccent"	font="Sml"	condition="not({SkinOption:Marquee})">{MenuCurrent}</text>
+		<marquee	x1="22"	x2="1601"	y1="10"	y2="39"	color="clrShadow"	font="Sml"	condition="{SkinOption:Marquee}">{MenuCurrent}</marquee>
+		<marquee	x1="20"	x2="1599"	y1="8"	y2="37"	color="clrAccent"	font="Sml"	condition="{SkinOption:Marquee}">{MenuCurrent}</marquee>
+	</list>
+	<scrollbar	x1="1750"	x2="1753"	y1="178"	y2="913"	color="clrAccent"	bgColor="clrTrackEdge"	condition="and(not({MenuText}),not({PresentTitle}),not({RecordingName}),or({CanScrollUp},{CanScrollDown}))"/>
+	<!-- event details: symbols and date in one dimmed line, then title, short text, description;
+	     the poster (option) stands right of the description, which then gets narrower -->
+	<block condition="{PresentTitle}">
+		<image		x1="160"	x2="187"	y1="182"	y2="209"	tint="clrAccent"	path="symbols/play.png"	condition="{IsRunning}"/>
+		<image		x1="196"	x2="245"	y1="182"	y2="209"	tint="clrRec"	path="symbols/rec.png"	condition="{HasTimer}"/>
+		<image		x1="252"	x2="301"	y1="182"	y2="209"	tint="clrText"	path="symbols/vps.png"	condition="{HasVPS}"/>
+		<text		x1="318"	x2="1761"	y1="182"	y2="220"	color="clrShadow"	font="Sml"	condition="not({PresentVPSDateTime})">{PresentStartDateTime:%a %d.%m.%y  %H\:%M} - {PresentEndDateTime:%H\:%M}  ({PresentDuration:%m} min)</text>
+		<text		x1="316"	x2="1759"	y1="180"	y2="218"	color="clrTextDim"	font="Sml"	condition="not({PresentVPSDateTime})">{PresentStartDateTime:%a %d.%m.%y  %H\:%M} - {PresentEndDateTime:%H\:%M}  ({PresentDuration:%m} min)</text>
+		<text		x1="318"	x2="1761"	y1="182"	y2="220"	color="clrShadow"	font="Sml"	condition="{PresentVPSDateTime}">{PresentStartDateTime:%a %d.%m.%y  %H\:%M} - {PresentEndDateTime:%H\:%M}  ({PresentDuration:%m} min)  VPS {PresentVPSDateTime:%H\:%M}</text>
+		<text		x1="316"	x2="1759"	y1="180"	y2="218"	color="clrTextDim"	font="Sml"	condition="{PresentVPSDateTime}">{PresentStartDateTime:%a %d.%m.%y  %H\:%M} - {PresentEndDateTime:%H\:%M}  ({PresentDuration:%m} min)  VPS {PresentVPSDateTime:%H\:%M}</text>
+		<text		x1="162"	x2="1761"	y1="228"	y2="270"	color="clrShadow"	font="Osd">{PresentTitle}</text>
+		<text		x1="160"	x2="1759"	y1="226"	y2="268"	color="clrText"		font="Osd">{PresentTitle}</text>
+		<marquee	x1="160"	x2="1759"	y1="272"	y2="310"	color="clrTextDim"	font="Sml">{PresentShortText}</marquee>
+		<scrolltext	x1="160"	x2="1739"	y1="328"	y2="913"	color="clrText"		font="Sml"	condition="not(and({SkinOption:EpgImages},{PresentPoster}))">{PresentDescription}</scrolltext>
+		<scrollbar	x1="1750"	x2="1753"	y1="328"	y2="913"	color="clrAccent"	bgColor="clrTrackEdge"	condition="and(not(and({SkinOption:EpgImages},{PresentPoster})),or({CanScrollUp},{CanScrollDown}))"/>
+		<scrolltext	x1="160"	x2="1349"	y1="328"	y2="913"	color="clrText"		font="Sml"	condition="and({SkinOption:EpgImages},{PresentPoster})">{PresentDescription}</scrolltext>
+		<scrollbar	x1="1360"	x2="1363"	y1="328"	y2="913"	color="clrAccent"	bgColor="clrTrackEdge"	condition="and(and({SkinOption:EpgImages},{PresentPoster}),or({CanScrollUp},{CanScrollDown}))"/>
+		<image		x1="1400"	x2="1759"	y1="328"	y2="867"	path="{PresentPoster}"	condition="and({SkinOption:EpgImages},{PresentPoster})"/>
+	</block>
+	<!-- recording details: the same layout -->
+	<block condition="{RecordingName}">
+		<text		x1="162"	x2="1761"	y1="182"	y2="220"	color="clrShadow"	font="Sml">{RecordingDateTime:%a %d.%m.%y  %H\:%M}  ({RecordingLength} min)  {RecordingSize} MB</text>
+		<text		x1="160"	x2="1759"	y1="180"	y2="218"	color="clrTextDim"	font="Sml">{RecordingDateTime:%a %d.%m.%y  %H\:%M}  ({RecordingLength} min)  {RecordingSize} MB</text>
+		<text		x1="162"	x2="1761"	y1="228"	y2="270"	color="clrShadow"	font="Osd">{RecordingTitle}</text>
+		<text		x1="160"	x2="1759"	y1="226"	y2="268"	color="clrText"		font="Osd">{RecordingTitle}</text>
+		<marquee	x1="160"	x2="1759"	y1="272"	y2="310"	color="clrTextDim"	font="Sml">{RecordingShortText}</marquee>
+		<scrolltext	x1="160"	x2="1739"	y1="328"	y2="913"	color="clrText"		font="Sml"	condition="not(and({SkinOption:EpgImages},{RecordingPoster}))">{RecordingDescription}</scrolltext>
+		<scrollbar	x1="1750"	x2="1753"	y1="328"	y2="913"	color="clrAccent"	bgColor="clrTrackEdge"	condition="and(not(and({SkinOption:EpgImages},{RecordingPoster})),or({CanScrollUp},{CanScrollDown}))"/>
+		<scrolltext	x1="160"	x2="1349"	y1="328"	y2="913"	color="clrText"		font="Sml"	condition="and({SkinOption:EpgImages},{RecordingPoster})">{RecordingDescription}</scrolltext>
+		<scrollbar	x1="1360"	x2="1363"	y1="328"	y2="913"	color="clrAccent"	bgColor="clrTrackEdge"	condition="and(and({SkinOption:EpgImages},{RecordingPoster}),or({CanScrollUp},{CanScrollDown}))"/>
+		<image		x1="1400"	x2="1759"	y1="328"	y2="867"	path="{RecordingPoster}"	condition="and({SkinOption:EpgImages},{RecordingPoster})"/>
+	</block>
+	<!-- text -->
+	<block condition="{MenuText}">
+		<scrolltext	x1="160"	x2="1739"	y1="178"	y2="913"	color="clrText"		font="Sml">{MenuText}</scrolltext>
+		<scrollbar	x1="1750"	x2="1753"	y1="178"	y2="913"	color="clrAccent"	bgColor="clrTrackEdge"	condition="or({CanScrollUp},{CanScrollDown})"/>
+	</block>
+	<!-- bottom line: the colour keys spread evenly over the content, a small dot in the key colour before
+	     the label (the same in every theme); a message takes the line while it is shown -->
+	<block condition="not({Message})">
+		<ellipse	x1="160"	x2="173"	y1="943"	y2="956"	color="clrKeyRed"	condition="{ButtonRed}"/>
+		<text		x1="186"	x2="541"	y1="934"	y2="972"	color="clrShadow"	font="Sml">{ButtonRed}</text>
+		<text		x1="184"	x2="539"	y1="932"	y2="970"	color="clrText"		font="Sml">{ButtonRed}</text>
+		<ellipse	x1="560"	x2="573"	y1="943"	y2="956"	color="clrKeyGreen"	condition="{ButtonGreen}"/>
+		<text		x1="586"	x2="941"	y1="934"	y2="972"	color="clrShadow"	font="Sml">{ButtonGreen}</text>
+		<text		x1="584"	x2="939"	y1="932"	y2="970"	color="clrText"		font="Sml">{ButtonGreen}</text>
+		<ellipse	x1="960"	x2="973"	y1="943"	y2="956"	color="clrKeyYellow"	condition="{ButtonYellow}"/>
+		<text		x1="986"	x2="1341"	y1="934"	y2="972"	color="clrShadow"	font="Sml">{ButtonYellow}</text>
+		<text		x1="984"	x2="1339"	y1="932"	y2="970"	color="clrText"		font="Sml">{ButtonYellow}</text>
+		<ellipse	x1="1360"	x2="1373"	y1="943"	y2="956"	color="clrKeyBlue"	condition="{ButtonBlue}"/>
+		<text		x1="1386"	x2="1761"	y1="934"	y2="972"	color="clrShadow"	font="Sml">{ButtonBlue}</text>
+		<text		x1="1384"	x2="1759"	y1="932"	y2="970"	color="clrText"		font="Sml">{ButtonBlue}</text>
+	</block>
+	<block condition="{Message}">
+		<text		x1="162"	x2="1761"	y1="934"	y2="972"	color="clrShadow"	font="Sml"	condition="{MessageInfo}">{MessageInfo}</text>
+		<text		x1="160"	x2="1759"	y1="932"	y2="970"	color="clrText"		font="Sml"	condition="{MessageInfo}">{MessageInfo}</text>
+		<text		x1="162"	x2="1761"	y1="934"	y2="972"	color="clrShadow"	font="Sml"	condition="{MessageStatus}">{MessageStatus}</text>
+		<text		x1="160"	x2="1759"	y1="932"	y2="970"	color="clrText"		font="Sml"	condition="{MessageStatus}">{MessageStatus}</text>
+		<text		x1="162"	x2="1761"	y1="934"	y2="972"	color="clrShadow"	font="Sml"	condition="{MessageWarning}">{MessageWarning}</text>
+		<text		x1="160"	x2="1759"	y1="932"	y2="970"	color="clrAccent"	font="Sml"	condition="{MessageWarning}">{MessageWarning}</text>
+		<text		x1="162"	x2="1761"	y1="934"	y2="972"	color="clrShadow"	font="Sml"	condition="{MessageError}">{MessageError}</text>
+		<text		x1="160"	x2="1759"	y1="932"	y2="970"	color="clrRec"		font="Sml"	condition="{MessageError}">{MessageError}</text>
+	</block>
+</display>
+
+<!-- ===================================================== audio tracks -->
+<display id="audioTracks">
+	<!-- laid out like the channel info: the same scrim, a head line (title, audio channel) with a hairline,
+	     below up to five tracks (more scroll); the selected track in the accent colour, no boxes -->
+	<window		x1="0"		x2="1919"	y1="640"	y2="1079"	bpp="32"/>
+	<!-- an update only paints over: clear first -->
+	<rectangle	x1="0"		x2="1919"	y1="640"	y2="1079"	color="clrNone"/>
+	<image		x1="0"		x2="1919"	y1="640"	y2="1079"	path="scrim.png"/>
+	<text		x1="62"		x2="1132"	y1="780"	y2="822"	color="clrShadow"	font="Osd">{MenuTitle}</text>
+	<text		x1="59"		x2="1129"	y1="778"	y2="820"	color="clrOutline"	font="Osd">{MenuTitle}</text>
+	<text		x1="61"		x2="1131"	y1="778"	y2="820"	color="clrOutline"	font="Osd">{MenuTitle}</text>
+	<text		x1="60"		x2="1130"	y1="777"	y2="819"	color="clrOutline"	font="Osd">{MenuTitle}</text>
+	<text		x1="60"		x2="1130"	y1="779"	y2="821"	color="clrOutline"	font="Osd">{MenuTitle}</text>
+	<text		x1="60"		x2="1130"	y1="778"	y2="820"	color="clrText"	font="Osd">{MenuTitle}</text>
+	<text		x1="1452"	x2="1861"	y1="785"	y2="823"	color="clrShadow"	font="Sml"	align="right">{AudioChannel}</text>
+	<text		x1="1449"	x2="1858"	y1="783"	y2="821"	color="clrOutline"	font="Sml"	align="right">{AudioChannel}</text>
+	<text		x1="1451"	x2="1860"	y1="783"	y2="821"	color="clrOutline"	font="Sml"	align="right">{AudioChannel}</text>
+	<text		x1="1450"	x2="1859"	y1="782"	y2="820"	color="clrOutline"	font="Sml"	align="right">{AudioChannel}</text>
+	<text		x1="1450"	x2="1859"	y1="784"	y2="822"	color="clrOutline"	font="Sml"	align="right">{AudioChannel}</text>
+	<text		x1="1450"	x2="1859"	y1="783"	y2="821"	color="clrTextDim"	font="Sml"	align="right">{AudioChannel}</text>
+	<!-- hairline under the head -->
+	<rectangle	x1="60"		x2="1859"	y1="828"	y2="828"	color="clrLine"/>
+	<list		x1="60"		x2="1859"	y1="837"	y2="1046">
+		<item		height="42"/>
+		<!-- text at 1,1: an item has no negative coordinates (they count from the right or bottom edge) -->
+		<text		x1="3"	x2="1802"	y1="3"	y2="45"	color="clrShadow"	font="Osd">{MenuItem}</text>
+		<text		x1="0"	x2="1799"	y1="1"	y2="43"	color="clrOutline"	font="Osd">{MenuItem}</text>
+		<text		x1="2"	x2="1801"	y1="1"	y2="43"	color="clrOutline"	font="Osd">{MenuItem}</text>
+		<text		x1="1"	x2="1800"	y1="0"	y2="42"	color="clrOutline"	font="Osd">{MenuItem}</text>
+		<text		x1="1"	x2="1800"	y1="2"	y2="44"	color="clrOutline"	font="Osd">{MenuItem}</text>
+		<text		x1="1"	x2="1800"	y1="1"	y2="43"	color="clrText"	font="Osd">{MenuItem}</text>
+		<text		x1="3"	x2="1802"	y1="3"	y2="45"	color="clrShadow"	font="Osd">{MenuCurrent}</text>
+		<text		x1="0"	x2="1799"	y1="1"	y2="43"	color="clrOutline"	font="Osd">{MenuCurrent}</text>
+		<text		x1="2"	x2="1801"	y1="1"	y2="43"	color="clrOutline"	font="Osd">{MenuCurrent}</text>
+		<text		x1="1"	x2="1800"	y1="0"	y2="42"	color="clrOutline"	font="Osd">{MenuCurrent}</text>
+		<text		x1="1"	x2="1800"	y1="2"	y2="44"	color="clrOutline"	font="Osd">{MenuCurrent}</text>
+		<text		x1="1"	x2="1800"	y1="1"	y2="43"	color="clrAccent"	font="Osd">{MenuCurrent}</text>
+	</list>
+</display>
+
+</skin>
