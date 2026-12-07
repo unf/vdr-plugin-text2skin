@@ -214,12 +214,14 @@
 		<image		x1="1364"	x2="1413"	y1="784"	y2="811"	condition="{IsRecording}"		tint="clrRec"	path="symbols/rec.png"/>
 		<image		x1="1364"	x2="1413"	y1="784"	y2="811"	condition="not({IsRecording})"	tint="clrOff"	path="symbols/rec.png"/>
 	</block>
-	<text		x1="1452"	x2="1861"	y1="785"	y2="823"	color="clrShadow"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
-	<text		x1="1449"	x2="1858"	y1="783"	y2="821"	color="clrOutline"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
-	<text		x1="1451"	x2="1860"	y1="783"	y2="821"	color="clrOutline"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
-	<text		x1="1450"	x2="1859"	y1="782"	y2="820"	color="clrOutline"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
-	<text		x1="1450"	x2="1859"	y1="784"	y2="822"	color="clrOutline"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
-	<text		x1="1450"	x2="1859"	y1="783"	y2="821"	color="clrTextDim"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
+	<!-- date without the year: with it the date runs into the signal tracks at the default size of the
+	     small font (2.8 per cent); the head of the menu shows the year -->
+	<text		x1="1452"	x2="1861"	y1="785"	y2="823"	color="clrShadow"	font="Sml"	align="right">{DateTime:%a %d.%m.  %H\:%M}</text>
+	<text		x1="1449"	x2="1858"	y1="783"	y2="821"	color="clrOutline"	font="Sml"	align="right">{DateTime:%a %d.%m.  %H\:%M}</text>
+	<text		x1="1451"	x2="1860"	y1="783"	y2="821"	color="clrOutline"	font="Sml"	align="right">{DateTime:%a %d.%m.  %H\:%M}</text>
+	<text		x1="1450"	x2="1859"	y1="782"	y2="820"	color="clrOutline"	font="Sml"	align="right">{DateTime:%a %d.%m.  %H\:%M}</text>
+	<text		x1="1450"	x2="1859"	y1="784"	y2="822"	color="clrOutline"	font="Sml"	align="right">{DateTime:%a %d.%m.  %H\:%M}</text>
+	<text		x1="1450"	x2="1859"	y1="783"	y2="821"	color="clrTextDim"	font="Sml"	align="right">{DateTime:%a %d.%m.  %H\:%M}</text>
 	<!-- signal (option): in the line of the channel name, between the flags and the date, two thin tracks
 	     centred on the flags: strength (STR) over quality (SNR). The fill shows the level: clrSignalLow below 33,
 	     clrSignalMid up to 65, clrSignalGood above (as anthra); red, orange and sun yellow in every theme:
@@ -369,16 +371,16 @@
 	<rectangle	x1="280"	x2="1639"	y1="160"	y2="919"	color="clrMenuBg"/>
 	<image		x1="1640"	x2="1919"	y1="160"	y2="919"	path="cushion-right.png"/>
 	<image		x1="0"		x2="1919"	y1="920"	y2="1079"	path="cushion-bottom.png"/>
-	<!-- head: title, on the right date and time (main menu and recordings: the disk usage before them) -->
+	<!-- head: title, on the right date (with the year) and time (main menu and recordings: the disk usage before them) -->
 	<text		x1="162"	x2="1362"	y1="114"	y2="156"	color="clrShadow"	font="Osd">{MenuTitle}</text>
 	<text		x1="160"	x2="1360"	y1="112"	y2="154"	color="clrText"		font="Osd">{MenuTitle}</text>
 	<block condition="or(equal({MenuCategory},'Main'),equal({MenuCategory},'Recording'),equal({MenuCategory},'RecordingDel'))">
-		<text		x1="1082"	x2="1761"	y1="119"	y2="157"	color="clrShadow"	font="Sml"	align="right">{DiskUsage}     {DateTime:%a %d.%m.  %H\:%M}</text>
-		<text		x1="1080"	x2="1759"	y1="117"	y2="155"	color="clrTextDim"	font="Sml"	align="right">{DiskUsage}     {DateTime:%a %d.%m.  %H\:%M}</text>
+		<text		x1="962"	x2="1761"	y1="119"	y2="157"	color="clrShadow"	font="Sml"	align="right">{DiskUsage}     {DateTime:%a %d.%m.%Y  %H\:%M}</text>
+		<text		x1="960"	x2="1759"	y1="117"	y2="155"	color="clrTextDim"	font="Sml"	align="right">{DiskUsage}     {DateTime:%a %d.%m.%Y  %H\:%M}</text>
 	</block>
 	<block condition="not(or(equal({MenuCategory},'Main'),equal({MenuCategory},'Recording'),equal({MenuCategory},'RecordingDel')))">
-		<text		x1="1462"	x2="1761"	y1="119"	y2="157"	color="clrShadow"	font="Sml"	align="right">{DateTime:%a %d.%m.  %H\:%M}</text>
-		<text		x1="1460"	x2="1759"	y1="117"	y2="155"	color="clrTextDim"	font="Sml"	align="right">{DateTime:%a %d.%m.  %H\:%M}</text>
+		<text		x1="1362"	x2="1761"	y1="119"	y2="157"	color="clrShadow"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
+		<text		x1="1360"	x2="1759"	y1="117"	y2="155"	color="clrTextDim"	font="Sml"	align="right">{DateTime:%a %d.%m.%Y  %H\:%M}</text>
 	</block>
 	<!-- hairline under the head -->
 	<rectangle	x1="160"	x2="1759"	y1="166"	y2="166"	color="clrLine"/>
