@@ -160,16 +160,18 @@
 	<rectangle	x1="40"		x2="1879"	y1="740"	y2="1039"	color="clrNone"/>
 	<!-- with channel logo (option): logo top left, bars beside it -->
 	<block condition="and({ChannelNumber},and({SkinOption:ChannelLogos},or(file('{SkinOption:LogoPath}/{ChannelName}.png'),file('{SkinOption:LogoPath}/{ChannelID}.png'))))">
-		<!-- logo box: grey like the number bar, as wide as the start times below -->
-		<rectangle	x1="52"		x2="197"	y1="740"	y2="839"	color="clrGrayBar"/>
-		<rectangle	x1="40"		x2="51"		y1="752"	y2="827"	color="clrGrayBar"/>
-		<rectangle	x1="198"	x2="209"	y1="752"	y2="827"	color="clrGrayBar"/>
-		<ellipse	x1="40"		x2="51"		y1="740"	y2="751"	color="clrGrayBar"	arc="2"/>
-		<ellipse	x1="198"	x2="209"	y1="740"	y2="751"	color="clrGrayBar"	arc="1"/>
-		<ellipse	x1="40"		x2="51"		y1="828"	y2="839"	color="clrGrayBar"	arc="3"/>
-		<ellipse	x1="198"	x2="209"	y1="828"	y2="839"	color="clrGrayBar"	arc="4"/>
-		<image		x1="45"		x2="204"	y1="745"	y2="834"	condition="file('{SkinOption:LogoPath}/{ChannelName}.png')"	path="{SkinOption:LogoPath}/{ChannelName}.png"/>
-		<image		x1="45"		x2="204"	y1="745"	y2="834"	condition="and(not(file('{SkinOption:LogoPath}/{ChannelName}.png')),file('{SkinOption:LogoPath}/{ChannelID}.png'))"	path="{SkinOption:LogoPath}/{ChannelID}.png"/>
+		<!-- logo box: as wide as the start times below, dark grey in every theme (clrLogoBg),
+	     so one set of light logos fits all; the logo is scaled into it with an inner
+	     margin of 8 and centred (align) -->
+		<rectangle	x1="52"		x2="197"	y1="740"	y2="839"	color="clrLogoBg"/>
+		<rectangle	x1="40"		x2="51"		y1="752"	y2="827"	color="clrLogoBg"/>
+		<rectangle	x1="198"	x2="209"	y1="752"	y2="827"	color="clrLogoBg"/>
+		<ellipse	x1="40"		x2="51"		y1="740"	y2="751"	color="clrLogoBg"	arc="2"/>
+		<ellipse	x1="198"	x2="209"	y1="740"	y2="751"	color="clrLogoBg"	arc="1"/>
+		<ellipse	x1="40"		x2="51"		y1="828"	y2="839"	color="clrLogoBg"	arc="3"/>
+		<ellipse	x1="198"	x2="209"	y1="828"	y2="839"	color="clrLogoBg"	arc="4"/>
+		<image		x1="48"		x2="201"	y1="748"	y2="831"	align="center"	condition="file('{SkinOption:LogoPath}/{ChannelName}.png')"	path="{SkinOption:LogoPath}/{ChannelName}.png"/>
+		<image		x1="48"		x2="201"	y1="748"	y2="831"	align="center"	condition="and(not(file('{SkinOption:LogoPath}/{ChannelName}.png')),file('{SkinOption:LogoPath}/{ChannelID}.png'))"	path="{SkinOption:LogoPath}/{ChannelID}.png"/>
 		<!-- number, date/time: 4 px beside the logo, like the progress beside the start times -->
 		<rectangle	x1="226"	x2="1087"	y1="740"	y2="786"	color="clrGrayBar"/>
 		<rectangle	x1="214"	x2="225"	y1="752"	y2="774"	color="clrGrayBar"/>

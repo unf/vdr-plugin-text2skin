@@ -19,3 +19,4 @@ Item=Color,name=clrGreen,default=#FF33CC33;
 Item=Color,name=clrTransGreen,default=#C822BB22;
 Item=Color,name=clrCyan,default=#FF00FFFF;
 Item=Color,name=clrTransBlue,default=#C82233CC;
+Item=Color,name=clrLogoBg,default=#FF4A4E54;
