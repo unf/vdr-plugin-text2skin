@@ -149,6 +149,7 @@ public:
 	bool ParseType     (const std::string &Text);
 	bool ParseCondition(const std::string &Text);
 	bool ParseAlignment(const std::string &Text);
+	bool ParseImageAlignment(const std::string &Text);
 	bool ParseFontFace (const std::string &Text);
 
 	void               SetListIndex(uint Index, int Tab);

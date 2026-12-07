@@ -288,6 +288,9 @@ Display an image.
 |            |                | color of the theme). Only in a true color
 |            |                | window (bpp="32") (see 4.2 color)
 -----------------------------------------------------------------------------
+| align      | STRING         | Place a scaled image in its box: "left",
+|            |                | "center" or "right", centred vertically
+-----------------------------------------------------------------------------
 | path       | STRING/TOKEN   | Image file
 -----------------------------------------------------------------------------
 
@@ -296,7 +299,10 @@ Display an image.
 
 A scaled image (x1, x2, y1, y2) keeps its aspect ratio and is placed at the
 top left of its box. Where pictures of another shape may appear (e.g.
-portrait posters), draw a background below the image.
+channel logos from different sources, portrait posters), align places them
+in the box:
+
+ <image x1="60" x2="299" y1="834" y2="968" align="center" path="{SkinOption:LogoPath}/{ChannelName}.png" />
 
 
 1.8 <text>

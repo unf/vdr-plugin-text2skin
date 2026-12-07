@@ -262,7 +262,7 @@ void cText2SkinRender::DrawObject(cxObject *Object,
 	switch (Object->Type()) {
 	case cxObject::image:
 		DrawImage(pos, size, Object->Bg(), Object->Fg(), Object->Mask(), Object->Tint(),
-		          Object->Alpha(), Object->Colors(), Object->Path());
+		          Object->Alpha(), Object->Colors(), Object->Align(), Object->Path());
 		break;
 
 	case cxObject::text:
@@ -501,9 +501,27 @@ void cText2SkinRender::DrawItemText(cxObject *Object, int i, const txPoint &List
 	}
 }
 
+// A scaled image keeps its aspect ratio and so may be smaller than its box in
+// one direction. Without align it stays at the top left of the box, as it
+// always did; with align it is placed left, centred or right, and centred
+// vertically (an image of an unknown shape, e.g. a channel logo).
+static txPoint AlignImage(const txPoint &Pos, const txSize &Size, int Width, int Height,
+                          int Align)
+{
+	txPoint pos = Pos;
+	if (Align == taDefault || Size.w <= 1 || Size.h <= 1)
+		return pos;
+	if (Align & taRight)
+		pos.x += Size.w - Width;
+	else if (!(Align & taLeft))
+		pos.x += (Size.w - Width) / 2;
+	pos.y += (Size.h - Height) / 2;
+	return pos;
+}
+
 void cText2SkinRender::DrawImage(const txPoint &Pos, const txSize &Size, const tColor *Bg,
                                  const tColor *Fg, const tColor *Mask, const tColor *Tint,
-                                 int Alpha, int Colors,
+                                 int Alpha, int Colors, int Align,
                                  const std::string &Path)
 {
 	cText2SkinBitmap *bmp;
@@ -514,12 +532,16 @@ void cText2SkinRender::DrawImage(const txPoint &Pos, const txSize &Size, const t
 	                                  mScreen->IsTrueColor())) != NULL) {
 		//Dprintf("success loading image\n");
 		if (bmp->IsImage()) {
-			mScreen->DrawImage(Pos.x, Pos.y, bmp->GetImage(mUpdateIn, mNow), Mask, Tint);
+			const cImage &image = bmp->GetImage(mUpdateIn, mNow);
+			txPoint pos = AlignImage(Pos, Size, image.Width(), image.Height(), Align);
+			mScreen->DrawImage(pos.x, pos.y, image, Mask, Tint);
 			return;
 		}
 		if (Bg) bmp->SetColor(0, *Bg);
 		if (Fg) bmp->SetColor(1, *Fg);
-		mScreen->DrawBitmap(Pos.x, Pos.y, bmp->Get(mUpdateIn, mNow), Mask);
+		cBitmap &bitmap = bmp->Get(mUpdateIn, mNow);
+		txPoint pos = AlignImage(Pos, Size, bitmap.Width(), bitmap.Height(), Align);
+		mScreen->DrawBitmap(pos.x, pos.y, bitmap, Mask);
 	}
 }
 

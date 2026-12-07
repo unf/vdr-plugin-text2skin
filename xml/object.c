@@ -111,6 +111,18 @@ bool cxObject::ParseAlignment(const std::string &Text)
 	return true;
 }
 
+// An image is centred vertically when it is aligned: no taTop here, so that
+// align="left" differs from the default (top left)
+bool cxObject::ParseImageAlignment(const std::string &Text)
+{
+	if      (Text == "center") mAlign = taCenter;
+	else if (Text == "right")  mAlign = taRight;
+	else if (Text == "left")   mAlign = taLeft;
+	else
+		return false;
+	return true;
+}
+
 bool cxObject::ParseFontFace(const std::string &Text)
 {
 	int size = 0, width = 0, pos;
