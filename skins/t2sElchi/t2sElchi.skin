@@ -13,7 +13,7 @@
  Look of the Elchi OSD (LinVDR VDR-AIO), its text2skin version by sezz
  (vdr-portal.de, 2004) and enElchi by Rolf Ahrenberg (2005-2007, GPL).
  Redrawn flat for one OSD of any size (base 1920x1080, margin 40,
- corner radius 12, line height 42) and true colour.
+ corner radius 12, line height 42, menu lists 46) and true colour.
 
  This program is free software; you can redistribute it and/or modify it
  under the terms of the GNU General Public License as published by the
@@ -155,23 +155,25 @@
 
 <!-- ===================================================== channel info -->
 <display id="channelInfo">
-	<window		x1="40"		x2="1879"	y1="740"	y2="1039"	bpp="32"/>
+	<!-- the window reaches 28 left of the margin and 26 above the bars: room for the logo plate -->
+	<window		x1="12"		x2="1879"	y1="714"	y2="1039"	bpp="32"/>
 	<!-- an update only paints over: clear first, else gaps keep the previous channel -->
-	<rectangle	x1="40"		x2="1879"	y1="740"	y2="1039"	color="clrNone"/>
+	<rectangle	x1="12"		x2="1879"	y1="714"	y2="1039"	color="clrNone"/>
 	<!-- with channel logo (option): logo top left, bars beside it -->
 	<block condition="and({ChannelNumber},and({SkinOption:ChannelLogos},or(file('{SkinOption:LogoPath}/{ChannelName}.png'),file('{SkinOption:LogoPath}/{ChannelID}.png'))))">
-		<!-- logo box: as wide as the start times below, dark grey in every theme (clrLogoBg),
-	     so one set of light logos fits all; the logo is scaled into it with an inner
-	     margin of 8 and centred (align) -->
-		<rectangle	x1="52"		x2="197"	y1="740"	y2="839"	color="clrLogoBg"/>
-		<rectangle	x1="40"		x2="51"		y1="752"	y2="827"	color="clrLogoBg"/>
-		<rectangle	x1="198"	x2="209"	y1="752"	y2="827"	color="clrLogoBg"/>
-		<ellipse	x1="40"		x2="51"		y1="740"	y2="751"	color="clrLogoBg"	arc="2"/>
-		<ellipse	x1="198"	x2="209"	y1="740"	y2="751"	color="clrLogoBg"	arc="1"/>
-		<ellipse	x1="40"		x2="51"		y1="828"	y2="839"	color="clrLogoBg"	arc="3"/>
-		<ellipse	x1="198"	x2="209"	y1="828"	y2="839"	color="clrLogoBg"	arc="4"/>
-		<image		x1="48"		x2="201"	y1="748"	y2="831"	align="center"	condition="file('{SkinOption:LogoPath}/{ChannelName}.png')"	path="{SkinOption:LogoPath}/{ChannelName}.png"/>
-		<image		x1="48"		x2="201"	y1="748"	y2="831"	align="center"	condition="and(not(file('{SkinOption:LogoPath}/{ChannelName}.png')),file('{SkinOption:LogoPath}/{ChannelID}.png'))"	path="{SkinOption:LogoPath}/{ChannelID}.png"/>
+		<!-- logo plate: smoked glass without frame (clrGlass, the same in every theme, also for the box top right), so the
+	     light logos seem to float on the picture; right and bottom edge as the old box, it stands
+	     out 28 to the left and 26 above the bars (198x126); the logo is scaled into the field
+	     with an inner margin of 8 and centred (align) -->
+		<rectangle	x1="24"		x2="197"	y1="714"	y2="839"	color="clrGlass"/>
+		<rectangle	x1="12"		x2="23"		y1="726"	y2="827"	color="clrGlass"/>
+		<rectangle	x1="198"	x2="209"	y1="726"	y2="827"	color="clrGlass"/>
+		<ellipse	x1="12"		x2="23"		y1="714"	y2="725"	color="clrGlass"	arc="2"/>
+		<ellipse	x1="198"	x2="209"	y1="714"	y2="725"	color="clrGlass"	arc="1"/>
+		<ellipse	x1="12"		x2="23"		y1="828"	y2="839"	color="clrGlass"	arc="3"/>
+		<ellipse	x1="198"	x2="209"	y1="828"	y2="839"	color="clrGlass"	arc="4"/>
+		<image		x1="20"		x2="201"	y1="722"	y2="831"	align="center"	condition="file('{SkinOption:LogoPath}/{ChannelName}.png')"	path="{SkinOption:LogoPath}/{ChannelName}.png"/>
+		<image		x1="20"		x2="201"	y1="722"	y2="831"	align="center"	condition="and(not(file('{SkinOption:LogoPath}/{ChannelName}.png')),file('{SkinOption:LogoPath}/{ChannelID}.png'))"	path="{SkinOption:LogoPath}/{ChannelID}.png"/>
 		<!-- number, date/time: 4 px beside the logo, like the progress beside the start times -->
 		<rectangle	x1="226"	x2="1087"	y1="740"	y2="786"	color="clrGrayBar"/>
 		<rectangle	x1="214"	x2="225"	y1="752"	y2="774"	color="clrGrayBar"/>
@@ -214,27 +216,27 @@
 	</block>
 	<!-- a group separator has no number: name only -->
 	<block condition="{ChannelNumber}">
-	<!-- audio, signal and symbols -->
-	<rectangle	x1="1402"	x2="1867"	y1="740"	y2="839"	color="clrBackground"/>
-	<rectangle	x1="1390"	x2="1401"	y1="752"	y2="827"	color="clrBackground"/>
-	<rectangle	x1="1868"	x2="1879"	y1="752"	y2="827"	color="clrBackground"/>
-	<ellipse	x1="1390"	x2="1401"	y1="740"	y2="751"	color="clrBackground"	arc="2"/>
-	<ellipse	x1="1868"	x2="1879"	y1="740"	y2="751"	color="clrBackground"	arc="1"/>
-	<ellipse	x1="1390"	x2="1401"	y1="828"	y2="839"	color="clrBackground"	arc="3"/>
-	<ellipse	x1="1868"	x2="1879"	y1="828"	y2="839"	color="clrBackground"	arc="4"/>
+	<!-- audio, signal and symbols: smoked glass like the logo plate -->
+	<rectangle	x1="1402"	x2="1867"	y1="740"	y2="839"	color="clrGlass"/>
+	<rectangle	x1="1390"	x2="1401"	y1="752"	y2="827"	color="clrGlass"/>
+	<rectangle	x1="1868"	x2="1879"	y1="752"	y2="827"	color="clrGlass"/>
+	<ellipse	x1="1390"	x2="1401"	y1="740"	y2="751"	color="clrGlass"	arc="2"/>
+	<ellipse	x1="1868"	x2="1879"	y1="740"	y2="751"	color="clrGlass"	arc="1"/>
+	<ellipse	x1="1390"	x2="1401"	y1="828"	y2="839"	color="clrGlass"	arc="3"/>
+	<ellipse	x1="1868"	x2="1879"	y1="828"	y2="839"	color="clrGlass"	arc="4"/>
 	<text		x1="1410"	x2="1690"	y1="748"	y2="786"	color="clrLightGray"	font="Sml">{AudioTrack}</text>
 	<block condition="{SkinOption:Signal}">
 		<progress	x1="1702"	x2="1859"	y1="750"	y2="758"	color="clrGreen"	bgColor="clrGray"	current="{FrontendSTR}"	total="100"/>
 		<progress	x1="1702"	x2="1859"	y1="767"	y2="775"	color="clrGreen"	bgColor="clrGray"	current="{FrontendSNR}"	total="100"/>
-		<!-- round the bar ends: inverse quadrants in the box colour -->
-		<ellipse	x1="1702"	x2="1704"	y1="750"	y2="752"	color="clrBackground"	arc="-2"/>
-		<ellipse	x1="1857"	x2="1859"	y1="750"	y2="752"	color="clrBackground"	arc="-1"/>
-		<ellipse	x1="1702"	x2="1704"	y1="756"	y2="758"	color="clrBackground"	arc="-3"/>
-		<ellipse	x1="1857"	x2="1859"	y1="756"	y2="758"	color="clrBackground"	arc="-4"/>
-		<ellipse	x1="1702"	x2="1704"	y1="767"	y2="769"	color="clrBackground"	arc="-2"/>
-		<ellipse	x1="1857"	x2="1859"	y1="767"	y2="769"	color="clrBackground"	arc="-1"/>
-		<ellipse	x1="1702"	x2="1704"	y1="773"	y2="775"	color="clrBackground"	arc="-3"/>
-		<ellipse	x1="1857"	x2="1859"	y1="773"	y2="775"	color="clrBackground"	arc="-4"/>
+		<!-- round the bar ends: inverse quadrants in the glass colour -->
+		<ellipse	x1="1702"	x2="1704"	y1="750"	y2="752"	color="clrGlass"	arc="-2"/>
+		<ellipse	x1="1857"	x2="1859"	y1="750"	y2="752"	color="clrGlass"	arc="-1"/>
+		<ellipse	x1="1702"	x2="1704"	y1="756"	y2="758"	color="clrGlass"	arc="-3"/>
+		<ellipse	x1="1857"	x2="1859"	y1="756"	y2="758"	color="clrGlass"	arc="-4"/>
+		<ellipse	x1="1702"	x2="1704"	y1="767"	y2="769"	color="clrGlass"	arc="-2"/>
+		<ellipse	x1="1857"	x2="1859"	y1="767"	y2="769"	color="clrGlass"	arc="-1"/>
+		<ellipse	x1="1702"	x2="1704"	y1="773"	y2="775"	color="clrGlass"	arc="-3"/>
+		<ellipse	x1="1857"	x2="1859"	y1="773"	y2="775"	color="clrGlass"	arc="-4"/>
 	</block>
 	<image	x1="1410"	x2="1469"	y1="801"	y2="831"	condition="{HasVPS}"			path="symbols/vps_on.png"/>
 	<image	x1="1410"	x2="1469"	y1="801"	y2="831"	condition="not({HasVPS})"		path="symbols/vps_off.png"/>
@@ -310,18 +312,20 @@
 	<!-- background -->
 	<rectangle	x1="40"		x2="1879"	y1="86"		y2="996"	color="clrBackground"/>
 	<!-- list -->
+	<!-- line 46 with a text box of 34: the progress bars of the lists (as high as the text box)
+	     keep a gap of 12 between the lines -->
 	<list		x1="40"		x2="1879"	y1="94"		y2="975">
-		<item		height="42"/>
-		<rectangle	x1="20"		x2="1807"	y1="0"	y2="41"	color="clrLightBackground"	condition="{IsMenuCurrent}"/>
-		<rectangle	x1="8"		x2="19"		y1="12"	y2="29"	color="clrLightBackground"	condition="{IsMenuCurrent}"/>
-		<rectangle	x1="1808"	x2="1819"	y1="12"	y2="29"	color="clrLightBackground"	condition="{IsMenuCurrent}"/>
+		<item		height="46"/>
+		<rectangle	x1="20"		x2="1807"	y1="0"	y2="45"	color="clrLightBackground"	condition="{IsMenuCurrent}"/>
+		<rectangle	x1="8"		x2="19"		y1="12"	y2="33"	color="clrLightBackground"	condition="{IsMenuCurrent}"/>
+		<rectangle	x1="1808"	x2="1819"	y1="12"	y2="33"	color="clrLightBackground"	condition="{IsMenuCurrent}"/>
 		<ellipse	x1="8"		x2="19"		y1="0"	y2="11"	color="clrLightBackground"	condition="{IsMenuCurrent}"	arc="2"/>
 		<ellipse	x1="1808"	x2="1819"	y1="0"	y2="11"	color="clrLightBackground"	condition="{IsMenuCurrent}"	arc="1"/>
-		<ellipse	x1="8"		x2="19"		y1="30"	y2="41"	color="clrLightBackground"	condition="{IsMenuCurrent}"	arc="3"/>
-		<ellipse	x1="1808"	x2="1819"	y1="30"	y2="41"	color="clrLightBackground"	condition="{IsMenuCurrent}"	arc="4"/>
-		<text		x1="24"		x2="1803"	y1="0"	y2="41"	color="clrLightBackground"	font="Osd">{MenuGroup}</text>
-		<text		x1="24"		x2="1803"	y1="0"	y2="41"	color="clrWhite"		font="Osd">{MenuItem}</text>
-		<text		x1="24"		x2="1803"	y1="0"	y2="41"	color="clrBarText"		font="Osd">{MenuCurrent}</text>
+		<ellipse	x1="8"		x2="19"		y1="34"	y2="45"	color="clrLightBackground"	condition="{IsMenuCurrent}"	arc="3"/>
+		<ellipse	x1="1808"	x2="1819"	y1="34"	y2="45"	color="clrLightBackground"	condition="{IsMenuCurrent}"	arc="4"/>
+		<text		x1="24"		x2="1803"	y1="6"	y2="39"	color="clrLightBackground"	font="Osd">{MenuGroup}</text>
+		<text		x1="24"		x2="1803"	y1="6"	y2="39"	color="clrWhite"		font="Osd">{MenuItem}</text>
+		<text		x1="24"		x2="1803"	y1="6"	y2="39"	color="clrBarText"		font="Osd">{MenuCurrent}</text>
 	</list>
 	<scrollbar	x1="1866"	x2="1871"	y1="94"		y2="975"	color="clrDarkYellow"	bgColor="clrBackground"	condition="and(not({MenuText}),not({PresentTitle}),not({RecordingName}),or({CanScrollUp},{CanScrollDown}))"/>
 	<!-- event details -->
