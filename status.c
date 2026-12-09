@@ -235,17 +235,37 @@ cxType cText2SkinStatus::GetTokenData(const txToken &Token)
 	case tReplayMode:
 		return ReplayNames[mReplayMode];
 
-	case tFrontendSTR:
-		return GetFrontendSTR();
+	case tFrontendSTR: {
+		int v = GetFrontendSTR();
+		cxType r = v;
+		if (v == 0)
+			r.SetUpdate(1000); // ask again, the tuner may not be locked yet
+		return r;
+		}
 
-	case tFrontendSNR:
-		return GetFrontendSNR();
+	case tFrontendSNR: {
+		int v = GetFrontendSNR();
+		cxType r = v;
+		if (v == 0)
+			r.SetUpdate(1000); // ask again, the tuner may not be locked yet
+		return r;
+		}
 
-	case tFrontendHasLock:
-		return GetFrontendHasLock();
+	case tFrontendHasLock: {
+		bool v = GetFrontendHasLock();
+		cxType r = v;
+		if (!v)
+			r.SetUpdate(1000); // ask again, the tuner may not be locked yet
+		return r;
+		}
 
-	case tFrontendHasSignal:
-		return GetFrontendHasSignal();
+	case tFrontendHasSignal: {
+		bool v = GetFrontendHasSignal();
+		cxType r = v;
+		if (!v)
+			r.SetUpdate(1000); // ask again, the tuner may not be locked yet
+		return r;
+		}
 
 	case tCurrentEventsTitle3:
 		event++;
