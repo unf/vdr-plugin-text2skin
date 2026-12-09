@@ -581,7 +581,13 @@ void cText2SkinRender::DrawMarquee(const txPoint &Pos, const txSize &Size, const
 		}
 	}
 
-	if (state.nexttime == 0)
+	if (!scrolling) {
+		// the text fits: nothing moves, no timer for a redraw
+		state.offset = 0;
+		state.direction = 1;
+		state.nexttime = 0;
+	}
+	else if (state.nexttime == 0)
 		state.nexttime = mNow + 1500;
 	else if (mNow >= state.nexttime) {
 		uint nextin = Delay;
