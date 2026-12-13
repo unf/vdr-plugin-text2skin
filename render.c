@@ -19,6 +19,9 @@
 #include <vdr/keys.h>
 #include <vdr/plugin.h>
 #include <algorithm>
+#include <stdint.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
 using std::string;
 
@@ -54,6 +57,7 @@ cText2SkinRender::cText2SkinRender(cText2SkinLoader *Loader, cxDisplay::eType Di
 
 	mRender = this;
 	Text2SkinStatus.SetRender(this);
+	FlushImagePaths(); // new image files show up with the next display
 
 	SetDescription("Text2Skin: %s display update", cxDisplay::GetType(Display).c_str());
 
@@ -257,8 +261,8 @@ void cText2SkinRender::DrawObject(cxObject *Object,
 
 	switch (Object->Type()) {
 	case cxObject::image:
-		DrawImage(pos, size, Object->Bg(), Object->Fg(), Object->Mask(),
-		          Object->Alpha(), Object->Colors(), Object->Path());
+		DrawImage(pos, size, Object->Bg(), Object->Fg(), Object->Mask(), Object->Tint(),
+		          Object->Alpha(), Object->Colors(), Object->Align(), Object->Path());
 		break;
 
 	case cxObject::text:
@@ -497,8 +501,27 @@ void cText2SkinRender::DrawItemText(cxObject *Object, int i, const txPoint &List
 	}
 }
 
+// A scaled image keeps its aspect ratio and so may be smaller than its box in
+// one direction. Without align it stays at the top left of the box, as it
+// always did; with align it is placed left, centred or right, and centred
+// vertically (an image of an unknown shape, e.g. a channel logo).
+static txPoint AlignImage(const txPoint &Pos, const txSize &Size, int Width, int Height,
+                          int Align)
+{
+	txPoint pos = Pos;
+	if (Align == taDefault || Size.w <= 1 || Size.h <= 1)
+		return pos;
+	if (Align & taRight)
+		pos.x += Size.w - Width;
+	else if (!(Align & taLeft))
+		pos.x += (Size.w - Width) / 2;
+	pos.y += (Size.h - Height) / 2;
+	return pos;
+}
+
 void cText2SkinRender::DrawImage(const txPoint &Pos, const txSize &Size, const tColor *Bg,
-                                 const tColor *Fg, const tColor *Mask, int Alpha, int Colors,
+                                 const tColor *Fg, const tColor *Mask, const tColor *Tint,
+                                 int Alpha, int Colors, int Align,
                                  const std::string &Path)
 {
 	cText2SkinBitmap *bmp;
@@ -509,12 +532,16 @@ void cText2SkinRender::DrawImage(const txPoint &Pos, const txSize &Size, const t
 	                                  mScreen->IsTrueColor())) != NULL) {
 		//Dprintf("success loading image\n");
 		if (bmp->IsImage()) {
-			mScreen->DrawImage(Pos.x, Pos.y, bmp->GetImage(mUpdateIn, mNow), Mask);
+			const cImage &image = bmp->GetImage(mUpdateIn, mNow);
+			txPoint pos = AlignImage(Pos, Size, image.Width(), image.Height(), Align);
+			mScreen->DrawImage(pos.x, pos.y, image, Mask, Tint);
 			return;
 		}
 		if (Bg) bmp->SetColor(0, *Bg);
 		if (Fg) bmp->SetColor(1, *Fg);
-		mScreen->DrawBitmap(Pos.x, Pos.y, bmp->Get(mUpdateIn, mNow), Mask);
+		cBitmap &bitmap = bmp->Get(mUpdateIn, mNow);
+		txPoint pos = AlignImage(Pos, Size, bitmap.Width(), bitmap.Height(), Align);
+		mScreen->DrawBitmap(pos.x, pos.y, bitmap, Mask);
 	}
 }
 
@@ -554,7 +581,13 @@ void cText2SkinRender::DrawMarquee(const txPoint &Pos, const txSize &Size, const
 		}
 	}
 
-	if (state.nexttime == 0)
+	if (!scrolling) {
+		// the text fits: nothing moves, no timer for a redraw
+		state.offset = 0;
+		state.direction = 1;
+		state.nexttime = 0;
+	}
+	else if (state.nexttime == 0)
 		state.nexttime = mNow + 1500;
 	else if (mNow >= state.nexttime) {
 		uint nextin = Delay;
@@ -634,6 +667,13 @@ void cText2SkinRender::DrawSlope(const txPoint &Pos, const txSize &Size, const t
 	mScreen->DrawSlope(Pos.x, Pos.y, Pos.x + Size.w - 1, Pos.y + Size.h - 1, Fg ? *Fg : 0, Arc);
 }
 
+// Frame position to pixels in 64 bit: frames * pixels exceeds an int after about
+// 3 hours at 50 frames per second on a bar of 3840 pixels
+static inline int ScaleToBar(int Value, int Length, int Total)
+{
+	return (int)((int64_t)Value * Length / Total);
+}
+
 void cText2SkinRender::DrawProgressbar(const txPoint &Pos, const txSize &Size, int Current,
                                        int Total, const tColor *Bg, const tColor *Fg,
                                        const tColor *Selected, const tColor *Mark,
@@ -648,35 +688,35 @@ void cText2SkinRender::DrawProgressbar(const txPoint &Pos, const txSize &Size, i
 	if (Current > Total)
 		Current = Total;
 	if (Size.w > Size.h) {
-		DrawRectangle(Pos, txSize(Size.w * Current / Total, Size.h), Fg);
+		DrawRectangle(Pos, txSize(ScaleToBar(Current, Size.w, Total), Size.h), Fg);
 
 		if (Marks) {
 			bool start = true;
 			for (const cMark *m = Marks->First(); m; m = Marks->Next(m)) {
-				txPoint pt(Pos.x + m->Position() * Size.w / Total, Pos.y);
+				txPoint pt(Pos.x + ScaleToBar(m->Position(), Size.w, Total), Pos.y);
 				if (Selected && start) {
 					const cMark *m2 = Marks->Next(m);
 					DrawRectangle(txPoint(pt.x, Pos.y + Size.h / 3),
-					              txSize(((m2 ? m2->Position() : Total) - m->Position())
-					              * Size.w / Total + 1, Size.h - Size.h * 2 / 3 + 1), Selected);
+					              txSize(ScaleToBar((m2 ? m2->Position() : Total) - m->Position(),
+					              Size.w, Total) + 1, Size.h - Size.h * 2 / 3 + 1), Selected);
 				}
 				DrawMark(pt, Size, start, m->Position() == Current, false, Mark, Cur);
 				start = !start;
 			}
 		}
 	} else {
-		DrawRectangle(Pos, txSize(Size.w, Size.h * Current / Total), Fg);
+		DrawRectangle(Pos, txSize(Size.w, ScaleToBar(Current, Size.h, Total)), Fg);
 
 		if (Marks) {
 			bool start = true;
 			for (const cMark *m = Marks->First(); m; m = Marks->Next(m)) {
-				txPoint pt(Pos.x, Pos.y + m->Position() * Size.h / Total);
+				txPoint pt(Pos.x, Pos.y + ScaleToBar(m->Position(), Size.h, Total));
 				if (Selected && start) {
 					const cMark *m2 = Marks->Next(m);
 					DrawRectangle(txPoint(Pos.x + Size.w / 3, pt.y),
 					              txSize(Size.w - Size.w * 2 / 3 + 1,
-					              ((m2 ? m2->Position() : Total) - m->Position())
-					              * Size.h / Total + 1), Selected);
+					              ScaleToBar((m2 ? m2->Position() : Total) - m->Position(),
+					              Size.h, Total) + 1), Selected);
 				}
 				DrawMark(pt, Size, start, m->Position() == Current, true, Mark, Cur);
 				start = !start;
@@ -797,13 +837,75 @@ bool cText2SkinRender::ItemColor(const std::string &Color, tColor &Result)
 	return true;
 }
 
+// lower case ASCII letters of Str, starting at position From
+static std::string LowerCase(const std::string &Str, std::string::size_type From)
+{
+	std::string s = Str;
+	for (std::string::size_type i = From; i < s.length(); i++)
+		if (s[i] >= 'A' && s[i] <= 'Z')
+			s[i] += 'a' - 'A';
+	return s;
+}
+
+// The path an image file name resolves to is kept until the next display opens
+// or the image cache is flushed: the conditions and images of a skin ask for the
+// same files with every update, each asking costs up to six file system calls.
+static std::map<std::string, std::string> ImagePaths;
+static cMutex ImagePathsMutex;
+
+void cText2SkinRender::FlushImagePaths(void)
+{
+	cMutexLock lock(&ImagePathsMutex);
+	ImagePaths.clear();
+}
+
 std::string cText2SkinRender::ImagePath(const std::string &Filename)
 {
-	if (mRender)
-		return (*Filename.data() == '/')
-		       ? Filename
-		       : mRender->mBasePath + "/" + Filename;
-	return "";
+	if (!mRender)
+		return "";
+	std::string path = (*Filename.data() == '/')
+	                   ? Filename
+	                   : mRender->mBasePath + "/" + Filename;
+	cMutexLock lock(&ImagePathsMutex);
+	std::map<std::string, std::string>::const_iterator it = ImagePaths.find(path);
+	if (it != ImagePaths.end())
+		return it->second;
+	std::string found = FindImage(path);
+	ImagePaths[path] = found;
+	return found;
+}
+
+std::string cText2SkinRender::FindImage(const std::string &path)
+{
+	if (path.find('*') != std::string::npos || access(path.c_str(), F_OK) == 0)
+		return path;
+	// Logo collections made for other skins often use lower case file names
+	// ("das erste hd.png"), so fall back to the lower case file name if the
+	// exact one doesn't exist. Only ASCII letters of the file name are changed.
+	std::string::size_type slash = path.rfind('/');
+	std::string lower = LowerCase(path, (slash == std::string::npos) ? 0 : slash + 1);
+	if (lower != path && access(lower.c_str(), F_OK) == 0)
+		return lower;
+	// A '/' in a channel name ("Sat.1/RLP") turns into a directory of the path,
+	// logo collections use '~' instead ("Sat.1~RLP.png"). The name starts after
+	// the longest leading part of the path that is an existing directory.
+	std::string::size_type dir = slash;
+	struct stat st;
+	while (dir != std::string::npos && dir > 0
+	       && !(stat(path.substr(0, dir).c_str(), &st) == 0 && S_ISDIR(st.st_mode)))
+		dir = path.rfind('/', dir - 1);
+	if (dir != std::string::npos && dir > 0 && dir < slash) {
+		std::string tilde = path;
+		for (std::string::size_type i = dir + 1; i < tilde.length(); i++)
+			if (tilde[i] == '/')
+				tilde[i] = '~';
+		if (access(tilde.c_str(), F_OK) == 0)
+			return tilde;
+		lower = LowerCase(tilde, dir + 1);
+		if (lower != tilde && access(lower.c_str(), F_OK) == 0)
+			return lower;
+	}
+	return path;
 }
 
 cxType cText2SkinRender::GetToken(const txToken &Token)
@@ -912,6 +1014,14 @@ cxType cText2SkinRender::GetTokenData(const txToken &Token)
 		}
 
 	case tDateTime:      return TimeType(time(NULL), Token.Attrib.Text);
+
+	case tWarEagleIcons:
+#if __has_include(<vdr/iconpatch.h>)
+		// VDR with the WarEagle icons patch puts the icons into the menu texts
+		return Setup.WarEagleIcons ? (cxType)true : (cxType)false;
+#else
+		return false;
+#endif
 
 	case tCanScrollUp:
 		if (mScroller)

@@ -6,6 +6,7 @@
 
 #include "text2skin.h"
 #include "bitmap.h"
+#include "render.h"
 #include "setup.h"
 #include "menu.h"
 #include "i18n.h"
@@ -16,7 +17,7 @@
 #error "VDR-2.4.0 API version or greater is required!"
 #endif
 
-const char *cText2SkinPlugin::VERSION        = "2.0.0";
+const char *cText2SkinPlugin::VERSION        = "2.1.0";
 const char *cText2SkinPlugin::SKINVERSION    = "1.2";
 const char *cText2SkinPlugin::DESCRIPTION    = trNOOP("Loader for text-based skins");
 
@@ -42,6 +43,7 @@ cString cText2SkinPlugin::SVDRPCommand(const char *Command, const char *Option, 
 	if (strcasecmp(Command, "FLUS") == 0) {
 		// we use the default reply code here
 		cText2SkinBitmap::FlushCache();
+		cText2SkinRender::FlushImagePaths();
 		return "image cache flushed.";
 	}
 	return NULL;

@@ -6,9 +6,13 @@
 #include "common.h"
 #include <vdr/plugin.h>
 #include <vdr/tools.h>
+#include <vdr/font.h>
+#include <vdr/thread.h>
+#include <map>
+#include <string.h>
 
 static const char *Internals[] = {
-	"not", "and", "or", "equal", "file", "trans", "plugin", "gt",  "lt", "ge", "le", "ne", NULL
+	"not", "and", "or", "equal", "file", "trans", "plugin", "gt",  "lt", "ge", "le", "ne", "font", NULL
 };
 
 cxFunction::cxFunction(cxObject *Parent):
@@ -155,6 +159,7 @@ bool cxFunction::Parse(const std::string &Text)
 						case fun_not:
 						case fun_trans:
 						case fun_plugin:
+						case fun_font:
 						case fun_file: ++params;
 						default:       break;
 						}
@@ -201,6 +206,30 @@ cxType cxFunction::FunPlugin(const cxType &Param) const
 			return entry;
 	}
 	return Param;
+}
+
+cxType cxFunction::FunFont(const cxType &Param) const
+{
+	// the list of installed fonts comes from fontconfig, ask only once per name
+	static std::map<std::string, bool> known;
+	static cMutex mutex;
+	cMutexLock lock(&mutex);
+	const std::string name = Param.String();
+	std::map<std::string, bool>::const_iterator it = known.find(name);
+	if (it == known.end()) {
+		bool found = false;
+		cStringList fonts;
+		if (cFont::GetAvailableFontNames(&fonts)) {
+			for (int i = 0; i < fonts.Size() && !found; ++i) {
+				const char *f = fonts[i];
+				size_t len = name.length();
+				// "Family" matches "Family" and "Family:Style"
+				found = strncmp(f, name.c_str(), len) == 0 && (f[len] == '\0' || f[len] == ':');
+			}
+		}
+		it = known.insert(std::make_pair(name, found)).first;
+	}
+	return it->second ? Param : (cxType)false;
 }
 
 cxType cxFunction::Evaluate(void) const
@@ -257,6 +286,9 @@ cxType cxFunction::Evaluate(void) const
 
 	case fun_plugin:
 		return FunPlugin(mParams[0]->Evaluate());
+
+	case fun_font:
+		return FunFont(mParams[0]->Evaluate());
 
 	default:
 		Dprintf("unknown function code\n");

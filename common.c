@@ -174,6 +174,24 @@ static std::string ScraperPoster(const cEvent *Event, const cRecording *Recordin
 	return call.poster.path;
 }
 
+// all contents of an event as text, separated by ", "
+static std::string EventGenre(const cEvent *Event)
+{
+	std::string genre;
+	for (int i = 0; i < MaxEventContents; i++) {
+		uchar c = Event->Contents(i);
+		if (!c)
+			break;
+		const char *s = cEvent::ContentToString(c);
+		if (s && *s) {
+			if (!genre.empty())
+				genre += ", ";
+			genre += s;
+		}
+	}
+	return genre;
+}
+
 void tEventData::Set(const cEvent *Event)
 {
 	*this = tEventData();
@@ -193,6 +211,8 @@ void tEventData::Set(const cEvent *Event)
 	channelID   = Event->ChannelID();
 	CopyComponents(components, Event->Components());
 	poster      = ScraperPoster(Event, NULL);
+	genre       = EventGenre(Event);
+	parentalRating = Event->ParentalRating();
 }
 
 void tRecordingData::Set(const cRecording *Recording)
@@ -209,13 +229,27 @@ void tRecordingData::Set(const cRecording *Recording)
 	start           = Recording->Start();
 	framesPerSecond = Recording->FramesPerSecond();
 	isPesRecording  = Recording->IsPesRecording();
+	isNew           = Recording->IsNew();
+	isEdited        = Recording->IsEdited();
 	if (info) {
 		title       = info->Title() ? info->Title() : "";
 		shortText   = info->ShortText() ? info->ShortText() : "";
 		description = info->Description() ? info->Description() : "";
 		aux         = info->Aux() ? info->Aux() : "";
 		channelID   = info->ChannelID();
+		channelName = info->ChannelName() ? info->ChannelName() : "";
 		CopyComponents(components, info->Components());
+#if APIVERSNUM >= 20600
+		errors      = info->Errors();
+#endif
+#if APIVERSNUM >= 20606
+		frameWidth  = info->FrameWidth();
+		frameHeight = info->FrameHeight();
+#endif
+		if (const cEvent *event = info->GetEvent()) {
+			genre          = EventGenre(event);
+			parentalRating = event->ParentalRating();
+		}
 	}
 	poster          = ScraperPoster(NULL, Recording);
 }

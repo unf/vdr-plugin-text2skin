@@ -1,0 +1,38 @@
+t2sElchi - the built-in skin of text2skin
+=========================================
+
+The look of the Elchi OSD, which came with the VDR-AIO patch of LinVDR,
+in the text2skin version by sezz (vdr-portal.de, 2004) and as enElchi by
+Rolf Ahrenberg (2005 - 2007). Redrawn flat for an OSD of any size (base
+1920x1080) with true colour: a margin of 40 pixels lets the OSD float,
+separate surfaces with a corner radius of 12, lines of 42 pixels, menu
+lists of 46.
+
+Themes: default (blue) and dark. In both the channel logo sits on a plate
+of smoked glass that stands out to the left and above the channel info;
+the box with audio, signal and symbols top right uses the same glass.
+
+The symbols are drawn by symbols/mkicons.sh with ImageMagick at twice the
+skin base, which are the pixels of a 4K OSD.
+
+A group separator shows only its name and the date in the channel info.
+
+Options (Setup / Plugins / text2skin / skin options):
+- Channel logos (on), logo path (default /var/lib/vdr/channellogos)
+- EPG and recording images of a scraper plugin (tvscraper, scraper2vdr)
+- Signal strength and quality in the channel info
+
+Channel logos
+-------------
+No logos come with the skin. The skin looks for <logo path>/<channel
+name>.png, then <logo path>/<channel id>.png; if the exact name does not
+exist, text2skin also tries it in lower case and with '~' instead of a '/'
+(as logo collections for other skins name their files). Group separators
+get no logo. Without a logo the channel info has no plate.
+
+The logo field is 182x110 at the base of 1920x1080 (364x220 pixels on a
+4K OSD); a logo is scaled into it and keeps its aspect ratio. Light logos
+with a transparent background suit the smoked glass best, flat wide logos
+as well as square ones fit.
+
+License: GPL version 2 or later, see COPYING of text2skin.

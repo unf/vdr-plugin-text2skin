@@ -118,6 +118,7 @@ private:
 	std::string    mBg;
 	std::string    mBl;
 	std::string    mMask;
+	std::string    mTint;
 	std::string    mMark;
 	std::string    mActive;
 	std::string    mKeep;
@@ -148,6 +149,7 @@ public:
 	bool ParseType     (const std::string &Text);
 	bool ParseCondition(const std::string &Text);
 	bool ParseAlignment(const std::string &Text);
+	bool ParseImageAlignment(const std::string &Text);
 	bool ParseFontFace (const std::string &Text);
 
 	void               SetListIndex(uint Index, int Tab);
@@ -178,6 +180,7 @@ public:
 	const tColor      *Bg(void)              const;
 	const tColor      *Bl(void)              const;
 	const tColor      *Mask(void)            const;
+	const tColor      *Tint(void)            const;
 	const tColor      *Mark(void)            const;
 	const tColor      *Active(void)          const;
 	const tColor      *Keep(void)            const;

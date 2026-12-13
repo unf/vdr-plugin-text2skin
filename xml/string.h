@@ -17,6 +17,7 @@ enum exToken {
 	tVideoSizeHeight,
 	tAudioTrack,
 	tAudioChannel,
+	tWarEagleIcons,
 
 	// Channel Display
 	tChannelNumber,
@@ -57,6 +58,8 @@ enum exToken {
 	tPresentLanguageDescription,
 	tPresentVideoAR,
 	tPresentEventID,
+	tPresentGenre,
+	tPresentParentalRating,
 	tPresentTitle,
 	tPresentShortText,
 	tPresentDescription,
@@ -67,6 +70,8 @@ enum exToken {
 	tFollowingTitle,
 	tFollowingShortText,
 	tFollowingDescription,
+	tFollowingGenre,
+	tFollowingParentalRating,
 	tLanguage,
 	tHasTeletext,
 	tChannelHasTeletext, // alias
@@ -141,6 +146,7 @@ enum exToken {
 	// Menu Page
 	tVdrVersion,
 	tMenuTitle,
+	tMenuCategory,
 	tMenuGroup,
 	tIsMenuGroup,
 	tMenuItem,
@@ -166,6 +172,14 @@ enum exToken {
 	tRecordingSize,
 	tRecordingLength,
 	tRecordingCuttedLength,
+	tRecordingChannelName,
+	tRecordingErrors,
+	tRecordingIsNew,
+	tRecordingIsEdited,
+	tRecordingFrameWidth,
+	tRecordingFrameHeight,
+	tRecordingGenre,
+	tRecordingParentalRating,
 	tOsdWidth,
 	tOsdHeight,
 	tRecordingLanguageDescription,

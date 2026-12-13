@@ -49,6 +49,7 @@ cxObject::cxObject(const cxObject &Src):
 		mBg(Src.mBg),
 		mBl(Src.mBl),
 		mMask(Src.mMask),
+		mTint(Src.mTint),
 		mMark(Src.mMark),
 		mActive(Src.mActive),
 		mKeep(Src.mKeep),
@@ -105,6 +106,18 @@ bool cxObject::ParseAlignment(const std::string &Text)
 	if      (Text == "center") mAlign = (eTextAlignment)(taTop | taCenter);
 	else if (Text == "right")  mAlign = (eTextAlignment)(taTop | taRight);
 	else if (Text == "left")   mAlign = (eTextAlignment)(taTop | taLeft);
+	else
+		return false;
+	return true;
+}
+
+// An image is centred vertically when it is aligned: no taTop here, so that
+// align="left" differs from the default (top left)
+bool cxObject::ParseImageAlignment(const std::string &Text)
+{
+	if      (Text == "center") mAlign = taCenter;
+	else if (Text == "right")  mAlign = taRight;
+	else if (Text == "left")   mAlign = taLeft;
 	else
 		return false;
 	return true;
@@ -233,6 +246,12 @@ const tColor *cxObject::Mask(void) const
 {
 	static tColor Mask;
 	return cText2SkinRender::ItemColor(mMask, Mask) ? &Mask : NULL;
+}
+
+const tColor *cxObject::Tint(void) const
+{
+	static tColor Tint;
+	return cText2SkinRender::ItemColor(mTint, Tint) ? &Tint : NULL;
 }
 
 const tColor *cxObject::Mark(void) const

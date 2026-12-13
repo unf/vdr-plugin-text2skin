@@ -73,6 +73,7 @@ private:
 
 	cxType GetDiskToken(const txToken &Token);
 	eOsdError SetupAreas(void);
+	static std::string FindImage(const std::string &Path);
 
 protected:
 	// Update thread
@@ -89,7 +90,8 @@ protected:
 	void DrawBackground(const txPoint &Pos, const txSize &Size, const tColor *Bg, const tColor *Fg,
 	                    int Alpha, const std::string &Path);
 	void DrawImage(const txPoint &Pos, const txSize &Size, const tColor *Bg, const tColor *Fg,
-	               const tColor *Mask, int Alpha, int Colors, const std::string &Path);
+	               const tColor *Mask, const tColor *Tint, int Alpha, int Colors, int Align,
+	               const std::string &Path);
 	void DrawText(const txPoint &Pos, const txSize &Size, const tColor *Fg, const tColor *Bg,
 	              const std::string &Text, const cFont *Font, int Align);
 	void DrawMarquee(const txPoint &Pos, const txSize &Size, const tColor *Fg, const tColor *Bg,
@@ -147,6 +149,7 @@ public:
 	static txPoint Transform(const txPoint &Pos, bool End = false);
 	static bool ItemColor(const std::string &Color, tColor &Result);
 	static std::string ImagePath(const std::string &Filename);
+	static void FlushImagePaths(void);
 	static cxType GetToken(const txToken &Token);
 
 	// a VDR list was busy (see cListReader): draw again after LIST_LOCK_RETRY

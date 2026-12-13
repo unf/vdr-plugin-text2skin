@@ -257,6 +257,26 @@ cxType cText2SkinDisplayChannel::GetTokenData(const txToken &Token)
 		       ? (cxType)mFollowing.description
 		       : (cxType)false;
 
+	case tPresentGenre:
+		return mPresent.valid && !mPresent.genre.empty()
+		       ? (cxType)mPresent.genre
+		       : (cxType)false;
+
+	case tPresentParentalRating:
+		return mPresent.valid && mPresent.parentalRating > 0
+		       ? (cxType)mPresent.parentalRating
+		       : (cxType)false;
+
+	case tFollowingGenre:
+		return mFollowing.valid && !mFollowing.genre.empty()
+		       ? (cxType)mFollowing.genre
+		       : (cxType)false;
+
+	case tFollowingParentalRating:
+		return mFollowing.valid && mFollowing.parentalRating > 0
+		       ? (cxType)mFollowing.parentalRating
+		       : (cxType)false;
+
 	case tLanguage: {
 			cDevice *dev = cDevice::PrimaryDevice();
 			eTrackType trackType = dev->GetCurrentAudioTrack();
@@ -820,6 +840,36 @@ void cText2SkinDisplayMenu::SetTitle(const char *Title)
 	UpdateUnlock();
 }
 
+void cText2SkinDisplayMenu::SetMenuCategory(eMenuCategory MenuCategory)
+{
+	if (mFallbackDisplay != NULL) {
+		mFallbackDisplay->SetMenuCategory(MenuCategory);
+		return;
+	}
+
+	UpdateLock();
+	if (MenuCategory != cSkinDisplayMenu::MenuCategory()) {
+		cSkinDisplayMenu::SetMenuCategory(MenuCategory);
+		SetDirty(cxRefresh::update);
+	}
+	UpdateUnlock();
+}
+
+// names as in VDR's eMenuCategory without the prefix "mc"
+static const char *MenuCategoryName(eMenuCategory MenuCategory)
+{
+	static const char *Names[] = {
+		"Unknown", "Main", "Schedule", "ScheduleNow", "ScheduleNext", "Channel", "ChannelEdit",
+		"Timer", "TimerEdit", "Recording", "RecordingDel", "RecordingInfo", "RecordingEdit",
+		"Plugin", "PluginSetup", "Setup", "SetupOsd", "SetupEpg", "SetupDvb", "SetupLnb", "SetupCam",
+		"SetupRecord", "SetupReplay", "SetupMisc", "SetupPlugins", "Command", "Event", "Text",
+		"Folder", "Cam"
+	};
+	if (MenuCategory < 0 || (size_t)MenuCategory >= sizeof(Names) / sizeof(Names[0]))
+		return "";
+	return Names[MenuCategory];
+}
+
 void cText2SkinDisplayMenu::SetButtons(const char *Red, const char *Green, const char *Yellow,
                                        const char *Blue)
 {
@@ -1004,6 +1054,9 @@ cxType cText2SkinDisplayMenu::GetTokenData(const txToken &Token)
 	case tMenuTitle:
 		return mTitle;
 
+	case tMenuCategory:
+		return MenuCategoryName(cSkinDisplayMenu::MenuCategory());
+
 	case tMenuItem:
 		if (Token.Index < 0)
 			return false;
@@ -1162,7 +1215,7 @@ cxType cText2SkinDisplayMenu::GetTokenData(const txToken &Token)
 						auxFound = tim->Aux() != NULL;
 					}
 				}
-				ExtPresentDescription = AddExtInfoToDescription(mEvent.title.c_str(), mEvent.shortText.c_str(), mEvent.description.c_str(), auxFound ? aux.c_str() : NULL, Text2SkinSetup.StripAux);
+				ExtPresentDescription = AddExtInfoToDescription(mEvent.title.c_str(), mEvent.shortText.c_str(), mEvent.description.c_str(), Text2SkinSetup.ShowAux && auxFound ? aux.c_str() : NULL, Text2SkinSetup.StripAux);
 			}
 			return (cxType)ExtPresentDescription;
 		} else
@@ -1227,6 +1280,16 @@ cxType cText2SkinDisplayMenu::GetTokenData(const txToken &Token)
 	case tPresentIsRunning:
 		return mEvent.valid && mEvent.isRunning;
 
+	case tPresentGenre:
+		return mEvent.valid && !mEvent.genre.empty()
+		       ? (cxType)mEvent.genre
+		       : (cxType)false;
+
+	case tPresentParentalRating:
+		return mEvent.valid && mEvent.parentalRating > 0
+		       ? (cxType)mEvent.parentalRating
+		       : (cxType)false;
+
 	case tMenuText:
 		return mText;
 
@@ -1243,6 +1306,42 @@ cxType cText2SkinDisplayMenu::GetTokenData(const txToken &Token)
 	case tRecordingFilename:
 		return mRecording.valid
 		       ? (cxType)mRecording.fileName
+		       : (cxType)false;
+
+	case tRecordingChannelName:
+		return mRecording.valid && !mRecording.channelName.empty()
+		       ? (cxType)mRecording.channelName
+		       : (cxType)false;
+
+	case tRecordingErrors:
+		return mRecording.valid && mRecording.errors >= 0
+		       ? (cxType)mRecording.errors
+		       : (cxType)false;
+
+	case tRecordingIsNew:
+		return mRecording.valid && mRecording.isNew;
+
+	case tRecordingIsEdited:
+		return mRecording.valid && mRecording.isEdited;
+
+	case tRecordingFrameWidth:
+		return mRecording.valid && mRecording.frameWidth > 0
+		       ? (cxType)mRecording.frameWidth
+		       : (cxType)false;
+
+	case tRecordingFrameHeight:
+		return mRecording.valid && mRecording.frameHeight > 0
+		       ? (cxType)mRecording.frameHeight
+		       : (cxType)false;
+
+	case tRecordingGenre:
+		return mRecording.valid && !mRecording.genre.empty()
+		       ? (cxType)mRecording.genre
+		       : (cxType)false;
+
+	case tRecordingParentalRating:
+		return mRecording.valid && mRecording.parentalRating > 0
+		       ? (cxType)mRecording.parentalRating
 		       : (cxType)false;
 
 	case tRecordingPriority:

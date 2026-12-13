@@ -49,6 +49,7 @@ Table of Contents
 3.10 file
 3.11 trans
 3.12 plugin
+3.13 font
 4. Attributes
 4.1 arc
 4.2 color
@@ -281,6 +282,15 @@ Display an image.
 | maskColor  | STRING         | Mask color (skipped when image is drawn)
 |            |                | (see 4.2 color)
 -----------------------------------------------------------------------------
+| tint       | STRING         | Tint color: the brightness of each pixel
+|            |                | scales this color, its alpha scales the
+|            |                | alpha of the image (a white symbol takes the
+|            |                | color of the theme). Only in a true color
+|            |                | window (bpp="32") (see 4.2 color)
+-----------------------------------------------------------------------------
+| align      | STRING         | Place a scaled image in its box: "left",
+|            |                | "center" or "right", centred vertically
+-----------------------------------------------------------------------------
 | path       | STRING/TOKEN   | Image file
 -----------------------------------------------------------------------------
 
@@ -289,7 +299,10 @@ Display an image.
 
 A scaled image (x1, x2, y1, y2) keeps its aspect ratio and is placed at the
 top left of its box. Where pictures of another shape may appear (e.g.
-portrait posters), draw a background below the image.
+channel logos from different sources, portrait posters), align places them
+in the box:
+
+ <image x1="60" x2="299" y1="834" y2="968" align="center" path="{SkinOption:LogoPath}/{ChannelName}.png" />
 
 
 1.8 <text>
@@ -617,7 +630,7 @@ Defines an item for the list.
 --------------
 Container for the options of a skin (skin format 1.2). Options replace the
 build-time settings of the past (sed in a Makefile, a rebuild for every
-change): the user sets them in the setup menu of text2skin, section
+change): the user sets them in the setup menu of text2skin, submenu
 "Options of skin '<name>'", they take effect at once and are stored in
 setup.conf as "text2skin.<skin>.<option> = <value>". Only values different
 from the default are stored. The skin reads them with the token
@@ -696,6 +709,10 @@ An option of the skin, inside <options>.
 -----------------------------------------------------------------------------
 | TotalDiskSpace         |                           | Total disk space in MB
 -----------------------------------------------------------------------------
+| DiskUsage              |                           | Disk usage of the video directory as text
+|                        |                           | from VDR, as in the title of the main menu
+|                        |                           | (e.g. "Disk 42% - 123:45 free", translated)
+-----------------------------------------------------------------------------
 | CanScrollUp            |                           | True, if scrollable text can be scrolled up
 -----------------------------------------------------------------------------
 | CanScrollDown          |                           | True, if scrollable text can be scrolled down
@@ -704,6 +721,12 @@ An option of the skin, inside <options>.
 -----------------------------------------------------------------------------
 | AudioChannel           |                           | Identifier of the switched channel
 |                        |                           | ("stereo", "left" or "right")
+-----------------------------------------------------------------------------
+| WarEagleIcons          |                           | True, if VDR has the WarEagle icons patch and
+|                        |                           | the icons are switched on (Setup / OSD).
+|                        |                           | VDR then puts the icons into menu texts,
+|                        |                           | which need a font with these symbols,
+|                        |                           | e.g. and({WarEagleIcons},font('VDRSymbols Sans'))
 -----------------------------------------------------------------------------
 | ReplayMode             |                           | Type of the replay (e.g. "dvd", "vcd", "mp3", "normal", ...)
 -----------------------------------------------------------------------------
@@ -860,6 +883,15 @@ An option of the skin, inside <options>.
 | FollowingShortText     |                           | Short text/episode of following title
 -----------------------------------------------------------------------------
 | FollowingDescription   |                           | Description of following title
+-----------------------------------------------------------------------------
+| PresentGenre           |                           | Genre (EPG contents) of the current title,
+|                        |                           | several separated by ", ", false if none
+-----------------------------------------------------------------------------
+| PresentParentalRating  |                           | Minimum age of the current title, false if none
+-----------------------------------------------------------------------------
+| FollowingGenre         |                           | Genre (EPG contents) of the following title
+-----------------------------------------------------------------------------
+| FollowingParentalRating|                           | Minimum age of the following title
 -----------------------------------------------------------------------------
 | PresentPoster          | (scraper plugin)          | Path of the poster or EPG image a scraper
 |                        |                           | plugin (tvscraper, scraper2vdr) has for the
@@ -1028,6 +1060,14 @@ An option of the skin, inside <options>.
 | MenuTitle              | Attribute: "clean", "rest"| Title of the menu page, or filtered title with "clean"
 |                        |                           | or rest of the filtered title
 -----------------------------------------------------------------------------
+| MenuCategory           |                           | Category of the menu page as set by VDR, the name
+|                        |                           | of eMenuCategory without "mc": "Main", "Schedule",
+|                        |                           | "Channel", "Timer", "Recording", "RecordingDel",
+|                        |                           | "RecordingInfo", "Setup", "Plugin", "Event", "Text",
+|                        |                           | ... (see skins.h), "Unknown" or empty if not set.
+|                        |                           | Example: or(equal({MenuCategory},'Main'),
+|                        |                           |          equal({MenuCategory},'Recording'))
+-----------------------------------------------------------------------------
 | MenuGroup              |                           | Text of the current list item if it is a group/delimiter
 -----------------------------------------------------------------------------
 | IsMenuGroup            |                           | True, if currently drawn list item is a group/delimiter
@@ -1075,6 +1115,24 @@ An option of the skin, inside <options>.
 -----------------------------------------------------------------------------
 | RecordingCuttedLength  |                           | Cutted length of the current recording
 -----------------------------------------------------------------------------
+| RecordingChannelName   |                           | Name of the channel the recording comes from
+-----------------------------------------------------------------------------
+| RecordingErrors        | (VDR >= 2.6.0)            | Number of errors (broken frames) of the
+|                        |                           | recording, false if unknown
+-----------------------------------------------------------------------------
+| RecordingIsNew         |                           | True, if the recording has not been watched yet
+-----------------------------------------------------------------------------
+| RecordingIsEdited      |                           | True, if the recording is the result of cutting
+-----------------------------------------------------------------------------
+| RecordingFrameWidth    | (VDR >= 2.6.6)            | Frame width of the recording in pixels,
+|                        |                           | false if unknown (older recordings)
+-----------------------------------------------------------------------------
+| RecordingFrameHeight   | (VDR >= 2.6.6)            | Frame height of the recording in pixels
+-----------------------------------------------------------------------------
+| RecordingGenre         |                           | Genre (EPG contents) of the recording
+-----------------------------------------------------------------------------
+| RecordingParentalRating|                           | Minimum age of the recording, false if none
+-----------------------------------------------------------------------------
 | ButtonRed              | (also in Channel Display  | Caption of red button if available
 |                        |  and Replay Display)      |
 -----------------------------------------------------------------------------
@@ -1121,6 +1179,11 @@ An option of the skin, inside <options>.
 | PresentVideoAR         |                           | Video format (aspect ratio) of the current title ("4:3" or "16:9")
 -----------------------------------------------------------------------------
 | PresentEventID         |                           | Event number of the current title
+-----------------------------------------------------------------------------
+| PresentGenre           |                           | Genre (EPG contents) of the event, several
+|                        |                           | separated by ", ", false if none
+-----------------------------------------------------------------------------
+| PresentParentalRating  |                           | Minimum age of the event, false if none
 -----------------------------------------------------------------------------
 | PresentPoster          | (scraper plugin)          | Path of the poster or EPG image a scraper
 |                        |                           | plugin (tvscraper, scraper2vdr) has for the
@@ -1233,6 +1296,15 @@ Returns the main menu entry of the plugin, or the parameter itself, if the
 plugin is not loaded or has no main menu entry.
 
  equal({MenuCurrent:clean},plugin('epgsearch'))
+
+3.13 font
+---------
+Returns the parameter, if a font of this family is installed, otherwise false.
+Use it to choose between symbols drawn with a font and images, when the font
+is optional.
+
+ <text condition="font('VDRSymbols Sans')" font="VDRSymbols Sans:Book@30" ...
+ <image condition="not(font('VDRSymbols Sans'))" path="symbols/recording.xpm" ...
 
 
 4. Attributes
