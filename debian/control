@@ -18,4 +18,5 @@ Description: VDR plugin that loads and displays text based skins
  text-based skin this way and to choose between them while running VDR. All
  skins may be themeable and translateable as the author of the skin wishes.
  .
- The skins are loaded from /var/lib/vdr/plugins/text2skin.
+ The skins are loaded from /var/lib/vdr/plugins/text2skin. The plugin comes
+ with the skins t2sAir and t2sElchi and their themes.

@@ -1,3 +1,24 @@
+vdr-plugin-text2skin (2.1.0-1fnu0~trixie) trixie; urgency=medium
+
+  * New upstream release 2.1.0: built-in skins t2sAir and t2sElchi with
+    their themes, image attributes tint and align, function font(), tokens
+    for the menu category, genres, parental ratings and recordings, signal
+    bars redrawn after a channel switch, no idle redraws by a marquee.
+  * debian/control: mention the built-in skins in the description.
+
+ -- Frank Neumann <fnu@vdr-portal.de>  Sun, 13 Dec 2026 14:28:35 +0100
+
+vdr-plugin-text2skin (2.0.1-1fnu0~trixie) trixie; urgency=medium
+
+  * New upstream release 2.0.1: image names fall back to lower case and to
+    '~' instead of '/', resolved image paths are kept until the next display
+    opens, only really changed pixels go to a true colour OSD, the setup menu
+    is regrouped with the options of the skin on a page of their own, and the
+    progress bar is computed in 64 bit (it stopped filling after about 3
+    hours of a 50 fps recording on a 4K OSD).
+
+ -- Frank Neumann <fnu@vdr-portal.de>  Sat, 28 Nov 2026 11:36:30 +0100
+
 vdr-plugin-text2skin (2.0.0-1fnu0~trixie) trixie; urgency=medium
 
   * New upstream release 2.0.0 (skin format 1.2): options of a skin set in
