@@ -1,0 +1,39 @@
+t2sAir - a skin of text2skin that floats over the picture
+=========================================================
+
+No boxes: the text lies on a soft scrim over the picture, with an outline
+and a shadow, and one accent colour marks what matters. The menu sits on a
+cushion, a vignette that darkens the picture towards the edges. Base
+1920x1080 for an OSD of any size with true colour, margin 40, corner radius
+12, lines of 42 pixels, menu lists of 46.
+
+Themes (text colour / accent): default (light grey / blue), ice (cool
+white / orange), amber (warm white / blue), phosphor (green / violet).
+Recording and signal levels use the same colours in every theme.
+
+The images are made by scripts beside them, with python3 (mkscrim.sh,
+mkcushion.sh, mkhalo.sh) or ImageMagick (symbols/mkicons.sh, at twice the
+skin base, which are the pixels of a 4K OSD); they are not installed.
+
+Options (Setup / Plugins / text2skin / skin options):
+- Channel logos (off), logo path (default /var/lib/vdr/channellogos)
+- EPG and recording images of a scraper plugin (tvscraper, scraper2vdr)
+- Signal strength and quality in the channel info
+- Scrolling text in menus (on)
+
+Channel logos
+-------------
+No logos come with the skin. The skin looks for <logo path>/<channel
+name>.png, then <logo path>/<channel id>.png; if the exact name does not
+exist, text2skin also tries it in lower case and with '~' instead of a '/'
+(as logo collections for other skins name their files).
+
+The logo has a field of its own below the head of the channel info, left
+of the events, without a box. It is 204x84 at the base of 1920x1080
+(408x168 pixels on a 4K OSD); a logo is scaled into it and keeps its
+aspect ratio, so most logos take the full height, only very wide ones stay
+lower. Light logos cut out on a transparent background suit the scrim; a
+channel without a logo leaves the field empty, so the text does not jump
+while zapping.
+
+License: GPL version 2 or later, see COPYING of text2skin.

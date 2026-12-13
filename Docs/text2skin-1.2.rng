@@ -272,6 +272,20 @@ Known/potential issues:
           <ref name="colorValue"/>
         </attribute>
       </optional>
+      <optional>
+        <attribute name="tint">
+          <ref name="colorValue"/>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="align">
+          <choice>
+            <value>left</value>
+            <value>center</value>
+            <value>right</value>
+          </choice>
+        </attribute>
+      </optional>
       <attribute name="path">
         <data type="string">
           <param name="minLength">1</param>
